@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MOBILITY × ARCHITECTURE · 김선호</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=Raleway:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<style>/* typo-done */
+/* VOICE  작품 상세: 연구 보고서처럼 정확하게, 메인과 같은 종이 톤
+   IDEA   차량이 건물에 도킹해 병실이 되는 병원: PBV를 고르면 건물의 해당 구역과 이동 순서가 켜진다
+   PICTURE 병원 전체 액소노메트릭 위에 구역 표시 + PBV 6종 카드 + 시나리오 순서
+   COLOUR 종이 회백색, 먹색, 병원 렌더의 적색(#c8372d)을 포인트로
+   TYPE   Raleway(제목·라벨) + Inter Tight(본문)
+   LAYOUT 정보+대표 렌더 / PBV 선택 + 액소 / 동선 / 시스템(리프트·도킹) / 외관 */
+:root{color-scheme:light;--bg:#eeede8;--ink:#141414;--soft:#68665f;--line:#d9d7d0;--tile:#e3e1db;--red:#c8372d;--yel:#d9a20b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 13.5px/1.8 "Inter Tight","Noto Sans KR",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:1280px;margin:0 auto;padding:0 max(5vw,16px)}
+h1,h2,h3{font-family:Raleway,"Inter Tight",sans-serif;font-weight:400;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+body::after{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.55;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1  0 0 0 0 .09  0 0 0 0 .08  0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+header{position:sticky;top:0;z-index:5;background:rgba(238,237,232,.86);backdrop-filter:blur(10px)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px;min-height:64px}
+.logo{font-weight:500;margin-right:auto;letter-spacing:-.01em}
+.menu{display:flex;flex-wrap:wrap;gap:4px 28px;font-size:13.5px}
+.menu a{padding:10px 0;color:var(--soft);transition:color .2s}
+.menu a:hover,.menu a[aria-current]{color:var(--ink)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--yel);outline-offset:4px}
+p.j{text-align:justify;text-align-last:left;hyphens:auto;-webkit-hyphens:auto}
+figure{margin:0}
+figcaption{font-family:Raleway,sans-serif;font-size:12.5px;font-weight:400;color:var(--soft);text-align:right;padding-top:10px}
+
+/* 첫 화면 */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:32px clamp(24px,4vw,64px);padding-block:clamp(24px,4vw,48px) clamp(56px,8vw,112px)}
+.info{display:flex;flex-direction:column;justify-content:space-between;gap:40px;padding-top:clamp(8px,5vw,72px)}
+.num{font-family:Raleway,sans-serif;font-size:clamp(22px,2.2vw,28px)}
+.hero h1{font-size:clamp(26px,2.5vw,36px);margin-top:6px}
+.sub{font-family:Raleway,sans-serif;color:var(--soft);font-size:13.5px;line-height:1.6;margin-top:18px}
+.meta{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink);font-family:Raleway,"Inter Tight",sans-serif}
+.meta li{padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.6;font-weight:400}
+.lede{font-size:13.5px;line-height:1.85;margin:0}
+.hero .ph{height:min(calc(100svh - 120px),760px);min-height:420px;overflow:hidden;background:var(--tile)}
+.hero .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+
+/* 공통 섹션 */
+.sec{border-top:1px solid var(--ink);padding-block:clamp(56px,8vw,112px)}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px clamp(32px,6vw,96px);align-items:end;margin-bottom:clamp(32px,5vw,56px)}
+.sec-head h2{font-size:clamp(22px,2.2vw,28px)}
+.sec-head .tag{font-family:Raleway,sans-serif;font-size:12.5px;font-weight:500;letter-spacing:.02em;margin-bottom:14px}
+.sec-head p{margin:0;font-size:13.5px;line-height:1.85;max-width:36em}
+.sec-head .wide{grid-column:1/-1}
+.sec-head .wide h2{font-size:clamp(22px,2.2vw,28px)}
+.sec-head .wide+p{grid-column:2}
+/* 대표 사진 높이 = 왼쪽 글 높이 */
+.hero{align-items:stretch}
+.hero .lede{margin-bottom:calc(-.5em * (1.85 - 1))}
+.hero .ph{position:relative;height:auto;min-height:0;max-height:none}
+.hero .ph img{position:absolute;inset:0}
+@media(max-width:900px){.sec-head .wide+p{grid-column:auto}.br{display:none}}
+
+/* PBV 선택 + 액소 */
+.pbv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:clamp(24px,4vw,56px);align-items:start}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cards button{display:grid;grid-template-rows:auto auto;gap:4px;padding:10px 10px 12px;border:1px solid var(--line);background:none;cursor:pointer;text-align:left;font:400 12.5px/1.3 Raleway,sans-serif;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+.cards img{width:100%;aspect-ratio:1;object-fit:contain}
+.cards button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 -3px 0 var(--red)}
+.cards button:hover{border-color:var(--soft)}
+.stage{position:sticky;top:84px}
+.axo{position:relative}
+.axo img{width:100%}
+.zone{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:8px;pointer-events:none}
+.zone i{width:14px;height:14px;border-radius:50%;background:var(--bg);border:1.5px solid var(--ink);flex:none;transition:all .3s}
+.zone span{font:400 12.5px Raleway,sans-serif;background:rgba(238,237,232,.9);padding:2px 6px;white-space:nowrap;transition:all .3s}
+.zone.on i{background:var(--red);border-color:var(--red);box-shadow:0 0 0 6px rgba(200,55,45,.18)}
+.zone.on span{background:var(--ink);color:#fff}
+.zone.l{flex-direction:row-reverse}
+.zone.l{transform:translate(calc(-100% + 7px),-50%)}
+.zone:not(.l){transform:translate(-7px,-50%)}
+.detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:12px clamp(20px,3vw,40px);border-top:1px solid var(--ink);padding-top:18px;margin-top:8px}
+.detail h3{font-size:18px}
+.detail .sys{font:400 12.5px Raleway,sans-serif;color:var(--soft);margin-top:10px;line-height:1.7}
+.detail .sys b{color:var(--ink);font-weight:500}
+.detail p{margin:0;font-size:13.5px;line-height:1.75}
+.flow{grid-column:1/-1;list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:nowrap;gap:clamp(3px,.4vw,6px)}
+@media(max-width:900px){.flow{flex-wrap:wrap}}
+.flow li{font:400 12.5px Raleway,sans-serif;padding:5px clamp(5px,.6vw,9px);white-space:nowrap;border:1px solid var(--line);background:#fff;display:flex;align-items:center;gap:6px}
+.flow li.k{border-color:var(--red);color:var(--red)}
+.flow li+li::before{content:"→";color:var(--soft);margin-right:2px}
+
+/* 동선 */
+.circ{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,32px);align-items:end}
+.circ img{width:100%}
+.circ .w img{mix-blend-mode:multiply}
+
+/* 시스템 */
+.sys-group{margin-top:clamp(40px,6vw,72px)}
+.sys-group:first-of-type{margin-top:0}
+.sys-group>h3{font:500 12.5px Raleway,sans-serif;letter-spacing:.04em;border-bottom:1px solid var(--ink);padding-bottom:10px;margin-bottom:28px}
+.item{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,.75fr) minmax(0,1fr);gap:clamp(14px,2vw,28px);align-items:end;padding-bottom:clamp(28px,4vw,48px);margin-bottom:clamp(28px,4vw,48px);border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0;margin-bottom:0}
+.item .big{aspect-ratio:16/10;overflow:hidden;background:var(--tile)}
+.item .big img,.item .sm img{width:100%;height:100%;object-fit:cover}
+.item .sm{aspect-ratio:4/5;overflow:hidden;background:var(--tile)}
+.item .sm.c,.item .sm.nb{background:none}
+.item .sm.c img{object-fit:contain}
+.item .sm.t{background:none;aspect-ratio:auto}
+.item .sm.t img{height:auto}
+.item .big.t{background:none}
+.item .big.t img{object-fit:contain}
+.item h4{font:400 18px Raleway,sans-serif;margin:0 0 4px}
+.item .pair{font:400 12.5px Raleway,sans-serif;color:var(--soft);margin-bottom:12px}
+.item p{margin:0;font-size:13.5px;line-height:1.75}
+
+/* 시스템 전체 + 외관 */
+.whole img{width:100%;mix-blend-mode:multiply}
+.bleed{margin:clamp(56px,8vw,112px) calc(50% - 50vw) 0}
+.bleed img{width:100%;height:min(88svh,960px);object-fit:cover}
+.bleed figcaption{padding-inline:max(5vw,16px)}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.6vw,20px);margin-top:clamp(12px,1.6vw,20px)}
+.duo img{width:100%;aspect-ratio:1945/1234;object-fit:cover}
+
+.next{border-top:1px solid var(--ink);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding-block:28px 64px;font-family:Raleway,sans-serif;margin-top:clamp(56px,8vw,112px)}
+.next a{display:inline-flex;gap:14px;align-items:baseline;min-height:44px;font-size:15px;font-weight:400}
+.next a span{color:var(--soft);font-size:13.5px}
+.next a:hover{color:var(--soft)}
+footer{background:var(--ink);color:#8a8a8a}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding-block:20px;font-size:12.5px}
+
+@media(max-width:900px){
+  .hero,.sec-head,.pbv{grid-template-columns:minmax(0,1fr)}
+  .info{display:contents}.info>div:first-child{order:1}.hero .ph{order:2;height:auto;min-height:0;aspect-ratio:16/10}.info>div:nth-child(2){order:3}.info>.meta{order:3}.lede{order:4}
+  .stage{position:static}
+  .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .item{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}.item .txt{grid-column:1/-1}
+}
+@media(max-width:600px){
+  .cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.cards button{font-size:12px;padding:6px 6px 8px}
+  .circ,.duo,.detail{grid-template-columns:minmax(0,1fr)}
+  .zone span{display:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* ===== 표지: A3 가로 비율, 작은 글씨, 보조선 없음 ===== */
+@media(min-width:901px){
+  .hero{grid-template-columns:minmax(250px,.37fr) minmax(0,1fr);gap:0 clamp(28px,3.4vw,52px);aspect-ratio:420/297;padding-block:clamp(16px,2.4vw,32px) clamp(48px,6vw,88px);align-items:stretch}
+  .hero .info{display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding:4px 0 0}
+  .hero .info>.meta,.hero .info>div:has(>.meta){order:-1}
+  .hero .meta{display:flex;flex-wrap:wrap;gap:4px 18px;border:0;margin:0;padding:0}
+  .hero .meta li{border:0;padding:0;font-size:12.5px;line-height:1.6;color:var(--soft);font-weight:400}
+  .hero .num{font-size:14px;color:var(--soft);margin-bottom:10px}
+  .hero h1{font-size:clamp(26px,2.5vw,36px);line-height:1.1;margin:0}
+  .hero .sub{font-size:13px;margin-top:10px}
+  .hero .lede{font-size:12.5px;line-height:1.75;color:#45433f;margin:0}
+  .hero .ph,.hero .photo{position:relative;height:auto;min-height:0;max-height:none}
+}
+
+/* 정보 줄: 기간 | Academic Project / Team Project */
+@media(min-width:901px){.hero .meta{display:grid;grid-template-columns:max-content max-content;column-gap:18px;row-gap:4px;justify-content:start}.hero .meta li:first-child{grid-row:span 2}}
+
+/* 정보 줄 오른쪽 정렬: 아래 문단 폭에 맞춤 */
+@media(min-width:901px){.hero .meta{grid-template-columns:max-content minmax(0,1fr);width:100%}.hero .meta li:not(:first-child){text-align:right}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <a class="logo" href="../index.html">김선호</a>
+  <nav class="menu">
+    <a href="../index.html#works" aria-current="page">Works</a>
+    <a href="../index.html#about">About</a>
+    <a href="../index.html#contact">Contact</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="info">
+      <div>
+        <div class="num">IV</div>
+        <h1>Mobility × Architecture</h1>
+        <div class="sub">Future hospital by new mobility</div>
+      </div>
+      <ul class="meta">
+        <li>23.05 – 23.08</li>
+        <li>Research Project</li>
+        <li>Team Project</li>
+      </ul>
+      <p class="lede j" lang="en">What happens when a vehicle docks with a building and becomes part of its usable space? This project explores how architecture can connect with purpose-built vehicles (PBVs) to support changing needs in education, work, and healthcare. Through docking systems and shared sensor data, vehicles and buildings coordinate their operations. The result is a spatial platform where mobile units extend what a building can do and where its services can reach.</p>
+    </div>
+    <figure class="ph"><img src="../images/mobility/hero.jpg" alt="해 질 녘 거리에서 본 병원 외관. 붉은 원반을 얹은 타워와 원통형 병동"></figure>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head">
+      <div>
+        <h2>Program</h2>
+      </div>
+      <p class="j" lang="en">Six types of PBV dock into three medical buildings. Each vehicle arrives by its own lift and docking system, turning a ride into a ward, a scanner, a garden or an isolation room. Select a vehicle to see where it docks and how a patient moves with it.</p>
+    </div>
+    <div class="pbv">
+      <div class="cards" id="cards" role="group" aria-label="PBV 종류"></div>
+      <div class="stage">
+        <div class="axo" id="axo">
+          <img src="../images/mobility/axon.webp" alt="병원 전체 액소노메트릭. 팬데믹·연구 타워, 메인 메디컬 센터, 응급 센터">
+        </div>
+        <div class="detail" aria-live="polite">
+          <div>
+            <h3 id="dH"></h3>
+            <div class="sys" id="dS"></div>
+          </div>
+          <p class="j" lang="en" id="dP"></p>
+          <ol class="flow" id="dF"></ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head">
+      <div>
+        <h2>Circulation</h2>
+      </div>
+      <p class="j" lang="en">Different modes of mobility connect to the hospital at different levels. PBVs dock at points suited to their functions, from outpatient visits and equipment delivery to emergency transfer. Pedestrians and personal mobility follow the ground-level network, while urban air mobility connects at the rooftop vertiport. Together, these routes link the hospital's care zones to the wider city.</p>
+    </div>
+    <div class="circ">
+      <figure><img src="../images/mobility/aerial-uam.jpg" alt="UAM 버티포트, PBV 리프트, PM·로봇 동선이 표시된 병원 조감"><figcaption>UAM vertiport · PBV lifts · PM &amp; robot routes</figcaption></figure>
+      <figure class="w"><img src="../images/mobility/circulation.jpg" alt="UAM, 보행과 PM, PBV, 드론 동선 다이어그램"><figcaption>UAM · Walk &amp; PM · PBV · Drone</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head">
+      <div>
+        <h2>System</h2>
+      </div>
+      <p class="j" lang="en">Three lifts carry vehicles up the building, and docking interfaces join them to the rooms. Each pairing is matched to the kind of care it serves.</p>
+    </div>
+
+    <div class="sys-group">
+      <h3>LIFT</h3>
+      <article class="item">
+        <div class="big"><img src="../images/mobility/lift-core.jpg" alt="응급 코어 리프트 내부 렌더"></div>
+        <div class="sm"><img src="../images/mobility/lift-core2.jpg" alt="응급 코어 단면 렌더"></div>
+        <div class="txt"><h4>Emergency Core Lift</h4><div class="pair">Emergency PBV · UAM</div><p class="j" lang="en">Ground-level emergency PBVs and rooftop UAM share a lift core with direct access to the operating rooms. The two routes can also connect at an intermediate level for rapid transfers between ground and air transport.</p></div>
+      </article>
+      <article class="item">
+        <div class="big"><img src="../images/mobility/lift-column.jpg" alt="컬럼 리프트와 노란 PBV가 보이는 병동 외관 렌더"></div>
+        <div class="sm nb"><img src="../images/mobility/lift-column2.webp" alt="컬럼 리프트가 붙은 팬데믹 병동 렌더"></div>
+        <div class="txt"><h4>Column Lift</h4><div class="pair">Pandemic PBV · Amenity PBV</div><p class="j" lang="en">The column moves horizontally and the lift moves vertically, transferring PBVs directly between rooms and floors. One lift serves multiple hospital rooms, shortening patient transfer routes.</p></div>
+      </article>
+      <article class="item">
+        <div class="big"><img src="../images/mobility/lift-rail.jpg" alt="레일 리프트와 도킹된 PBV가 보이는 외래 병동 렌더"></div>
+        <div class="sm t"><img src="../images/mobility/rail-facade.webp" alt="파사드에 드러난 레일 리프트 렌더"></div>
+        <div class="txt"><h4>Rail Lift</h4><div class="pair">Inpatient · Outpatient · Medical device PBV</div><p class="j" lang="en">The Rail Lift carries PBVs vertically to docking points on the hospital's care floors. The exposed guide rails are integrated into the façade, making the lift's vertical movement visible from outside.</p></div>
+      </article>
+    </div>
+
+    <div class="sys-group">
+      <h3>DOCKING</h3>
+      <article class="item">
+        <div class="big"><img src="../images/mobility/dock-conveyor.jpg" alt="원통형 병동 파사드에 노란 PBV가 도킹된 렌더"></div>
+        <div class="sm c"><img src="../images/mobility/pbv-patient.webp" alt="병실 PBV"></div>
+        <div class="txt"><h4>Conveyor Docking</h4><div class="pair">Inpatient room · Medical device PBV</div><p class="j" lang="en">PBVs climb the Rail Lift and slide into the ward along a conveyor. Each docking unit is divided into docking room, anteroom and ward, and this sequence shapes the façade.</p></div>
+      </article>
+      <article class="item">
+        <div class="big"><img src="../images/mobility/dock-tetris.jpg" alt="층마다 진료실, 처치실, 검사실이 PBV와 맞물리는 단면 다이어그램"></div>
+        <div class="sm c"><img src="../images/mobility/pbv-outpatient.webp" alt="외래 PBV"></div>
+        <div class="txt"><h4>Tetris Docking</h4><div class="pair">Outpatient PBV</div><p class="j" lang="en">Outpatient PBVs shift between consulting, treatment, imaging and pharmacy rooms like pieces of a puzzle. Patients who could not travel before receive ambulatory care without leaving the vehicle.</p></div>
+      </article>
+      <article class="item">
+        <div class="big t"><img src="../images/mobility/dock-lunchbox.webp" alt="PBV, 이너 박스, 아우터 박스가 겹쳐 건물에 연결되는 런치박스 도킹 렌더"></div>
+        <div class="sm c"><img src="../images/mobility/pbv-pandemic.webp" alt="팬데믹 PBV"></div>
+        <div class="txt"><h4>LunchBox Docking</h4><div class="pair">Pandemic · Amenity PBV</div><p class="j" lang="en">The PBV docks into an inner box, which connects to an outer box on the building. Heights adjust to any slab level, and when no vehicle is attached the frame works as floor and curtain wall.</p></div>
+      </article>
+      <article class="item">
+        <div class="big t"><img src="../images/mobility/dock-expand.webp" alt="자바라처럼 늘어나는 팬데믹 PBV 확장 병동 다이어그램"></div>
+        <div class="sm c"><img src="../images/mobility/pbv-emergency.webp" alt="응급 PBV"></div>
+        <div class="txt"><h4>Expandable Ward</h4><div class="pair">Pandemic PBV</div><p class="j" lang="en">During a pandemic, standardised PBVs link into a flexible corridor that unfolds like bellows, extending isolation wards along the shape of the building.</p></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head">
+      <div>
+        <h2>Overview</h2>
+      </div>
+      <p class="j" lang="en">Pandemic, outpatient, ambulatory and emergency zones each meet the city through their own lift and docking system, while UAM lands on the emergency tower.</p>
+    </div>
+    <figure class="whole"><img src="../images/mobility/system.jpg" alt="병원 전체 시스템 다이어그램. 구역별 리프트와 도킹 방식"></figure>
+  </section>
+</main>
+
+<figure class="bleed">
+  <img src="../images/mobility/ext-263.jpg" alt="응급 센터 타워와 병원 외관 야경 렌더">
+  <figcaption>Exterior view</figcaption>
+</figure>
+<div class="wrap">
+  <div class="duo">
+    <figure><img src="../images/mobility/ext-265.jpg" alt="컨베이어 도킹이 보이는 병동 외관 렌더"><figcaption>Conveyor docking</figcaption></figure>
+    <figure><img src="../images/mobility/ext-266.jpg" alt="응급 코어가 보이는 병원 외관 렌더"><figcaption>Emergency core</figcaption></figure>
+  </div>
+  <nav class="next" aria-label="이전·다음 작품">
+    <a href="03.html">← <span>III</span> SHOW OFFICE</a>
+    <a href="05.html"><span>V</span> IMMERSED IN NATURE →</a>
+  </nav>
+</div>
+
+<footer><div class="wrap"><span>© 2026 김선호</span><a href="#">Top ↑</a></div></footer>
+
+<script>
+{
+  /* 구역 표시 (액소 이미지 위 비율 좌표) */
+  const ZONES = {
+    pan:  {x:.335, y:.33, t:"Pandemic & Research Tower", l:true},
+    out:  {x:.47,  y:.37, t:"Outpatient Zone"},
+    main: {x:.40,  y:.64, t:"Main Medical Center", l:true},
+    emg:  {x:.66,  y:.22, t:"Emergency Center"},
+    er:   {x:.73,  y:.74, t:"Emergency"}
+  };
+  const PBV = [
+    {k:"medical", n:"Medical device PBV", z:["main"], lift:"Rail Lift", dock:"Conveyor Docking",
+     p:"Large medical equipment such as an MRI travels by vehicle, moving within the hospital and between hospitals or homes when needed.",
+     f:["Hospital 1","Lifting","Docks to ward","Scan","Lifting","Hospital 2"], key:[2,3]},
+    {k:"amenity", n:"Amenity PBV", z:["pan"], lift:"Column Lift", dock:"LunchBox Docking",
+     p:"Gardens, cinemas and kitchens that a hospital rarely provides arrive at the bedside, so patients who cannot go out still can.",
+     f:["Depart","Lifting","Docks to room","Activity","Lifting","Return"], key:[2,3]},
+    {k:"patient", n:"Patient room PBV", z:["main"], lift:"Rail Lift", dock:"Conveyor Docking",
+     p:"When disaster or a pandemic floods the hospital with patients, rooms on wheels dock to the ward and the number of beds grows.",
+     f:["Depart","Arrive","Lifting","Docking","Treatment","Tests","Admission","Home"], key:[2,3]},
+    {k:"outpatient", n:"Outpatient PBV", z:["out"], lift:"Rail Lift", dock:"Tetris Docking",
+     p:"Patients who could not travel for treatment are carried from home and moved between consulting, imaging and pharmacy rooms.",
+     f:["Home","Arrive","Lifting","Docking","Consult","Pharmacy","Lifting","Home"], key:[2,3]},
+    {k:"emergency", n:"Emergency PBV", z:["er","emg"], lift:"Emergency Core Lift", dock:"Direct core docking",
+     p:"Ambulance PBVs dock straight into the emergency zone without exposure outside, and can transfer to UAM in the core for another hospital.",
+     f:["Scene","Arrive","Docking","Core lifting","Surgery","ICU","UAM transfer"], key:[2,3,6]},
+    {k:"pandemic", n:"Pandemic PBV", z:["pan"], lift:"Column Lift", dock:"LunchBox Docking",
+     p:"Isolated docking turns each vehicle into a negative-pressure room, and linked PBVs expand the ward as the outbreak grows.",
+     f:["Home","Arrive","Lifting","Docking","Isolation","Release","Lifting","Home"], key:[2,3,4]}
+  ];
+  const axo = document.getElementById("axo"), cards = document.getElementById("cards");
+  Object.entries(ZONES).forEach(([k, z]) => {
+    const d = document.createElement("div"); d.className = "zone" + (z.l ? " l" : ""); d.dataset.z = k;
+    d.style.left = (z.x*100) + "%"; d.style.top = (z.y*100) + "%";
+    const i = document.createElement("i"), s = document.createElement("span"); s.textContent = z.t; d.append(i, s); axo.appendChild(d);
+  });
+  PBV.forEach(v => {
+    const b = document.createElement("button"); b.dataset.k = v.k;
+    const im = document.createElement("img"); im.src = "../images/mobility/pbv-" + v.k + ".webp"; im.alt = "";
+    const t = document.createElement("span"); t.textContent = v.n;
+    b.append(im, t); cards.appendChild(b);
+  });
+  const pick = k => {
+    const v = PBV.find(x => x.k === k);
+    cards.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === k));
+    axo.querySelectorAll(".zone").forEach(z => z.classList.toggle("on", v.z.includes(z.dataset.z)));
+    document.getElementById("dH").textContent = v.n;
+    const s = document.getElementById("dS"); s.textContent = "";
+    [["Lift", v.lift], ["Docking", v.dock], ["Zone", v.z.map(z => ZONES[z].t).join(" · ")]].forEach(([a, b], i) => {
+      if (i) s.append(document.createElement("br"));
+      const bb = document.createElement("b"); bb.textContent = a + "  "; s.append(bb, document.createTextNode(b));
+    });
+    document.getElementById("dP").textContent = v.p;
+    const f = document.getElementById("dF"); f.innerHTML = "";
+    v.f.forEach((x, i) => { const li = document.createElement("li"); li.textContent = x; if (v.key.includes(i)) li.className = "k"; f.appendChild(li); });
+  };
+  cards.addEventListener("click", e => { const b = e.target.closest("button"); if (b) pick(b.dataset.k); });
+  pick("patient");
+}
+</script>
+</body>
+</html>

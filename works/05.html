@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IMMERSED IN NATURE · 김선호</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=Raleway:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<style>/* typo-done */
+/* VOICE  작품 상세: 전시 도록처럼 조용하고 정확하게
+   IDEA   산에서 바다까지 한 번에 자른 지형 단면(트랜섹트) 위에 세 사이트가 놓인다
+   PICTURE 전폭 지형 단면 선도 + 그 아래 세 사이트의 항공사진 세로 패널
+   COLOUR 메인과 같은 회백색 종이, 먹색 선, 바다만 옅은 청록
+   TYPE   Raleway(제목·번호) + Inter Tight(본문)
+   LAYOUT 위: 제목·정보(왼쪽) + 소개(오른쪽) / 전폭 단면 / 사이트 3열. 휴대폰은 1열 */
+:root{color-scheme:light;--bg:#eeede8;--ink:#141414;--soft:#68665f;--line:#d9d7d0;--tile:#e3e1db;--ground:#e2e0d9;--sea:#cfdcdc;--yel:#d9a20b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 13.5px/1.8 "Inter Tight","Noto Sans KR",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:1280px;margin:0 auto;padding:0 max(5vw,16px)}
+h1,h2,h3{font-family:Raleway,"Inter Tight",sans-serif;font-weight:400;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+body::after{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.55;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1  0 0 0 0 .09  0 0 0 0 .08  0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+header{position:sticky;top:0;z-index:5;background:rgba(238,237,232,.86);backdrop-filter:blur(10px)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px;min-height:64px}
+.logo{font-weight:500;margin-right:auto;letter-spacing:-.01em}
+.menu{display:flex;flex-wrap:wrap;gap:4px 28px;font-size:13.5px}
+.menu a{padding:10px 0;color:var(--soft);transition:color .2s}
+.menu a:hover,.menu a[aria-current]{color:var(--ink)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--yel);outline-offset:4px}
+p.j{text-align:justify;text-align-last:left;hyphens:auto;-webkit-hyphens:auto}
+
+/* 인트로 */
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px clamp(32px,6vw,96px);padding-block:clamp(16px,2.4vw,32px) clamp(32px,4vw,56px);align-items:end}
+.num{font-family:Raleway,sans-serif;font-size:clamp(22px,2.2vw,28px);font-weight:400}
+.intro h1{font-size:clamp(26px,2.5vw,36px);margin-top:6px;letter-spacing:-.015em}
+.sub{font-family:Raleway,sans-serif;color:var(--soft);font-size:13.5px;line-height:1.6;margin-top:18px;font-weight:400}
+.meta{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--ink);font-family:Raleway,"Inter Tight",sans-serif;max-width:340px}
+.meta li{padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.6;font-weight:400}
+.lede{font-size:15px;line-height:1.85;margin:0;max-width:34em}
+
+/* 지형 단면 */
+.transect{position:relative;height:clamp(220px,26vw,340px);margin-top:clamp(8px,2vw,24px)}
+.transect svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.transect .lab{font:400 12.5px Raleway,sans-serif;fill:var(--ink)}
+.transect .lab2{font:400 12px Raleway,sans-serif;fill:var(--soft)}
+
+/* 사이트 3열 */
+.sites{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px);padding-block:clamp(28px,4vw,48px) clamp(64px,9vw,128px);counter-reset:s}
+.site .ph{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--tile)}
+.site .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.site:hover .ph img{transform:scale(1.04)}
+.site .tag{display:flex;justify-content:space-between;gap:12px;font-family:Raleway,sans-serif;font-size:12.5px;font-weight:500;letter-spacing:.02em;padding:16px 0 10px;border-bottom:1px solid var(--ink)}
+.site .tag span{color:var(--soft);font-weight:400;letter-spacing:0}
+.site h2{font-size:clamp(22px,2.2vw,28px);margin:18px 0 6px}
+.site .place{font-family:Raleway,sans-serif;font-size:12.5px;color:var(--soft);font-weight:400;line-height:1.6}
+.site p{margin:16px 0 0;font-size:13.5px;line-height:1.8}
+.site{display:flex;flex-direction:column}
+.site dl{margin:auto 0 0;padding-top:18px;font-size:12.5px;line-height:1.6}
+.site dl div{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:10px;padding:7px 0;border-top:1px solid var(--line)}
+.site dt{color:var(--soft)}
+.site dd{margin:0;font-weight:400}
+
+/* 다음 작품 */
+.next{border-top:1px solid var(--ink);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding-block:28px 64px;font-family:Raleway,sans-serif}
+.next a{display:inline-flex;gap:14px;align-items:baseline;min-height:44px;font-size:15px;font-weight:400}
+.next a span{color:var(--soft);font-size:13.5px}
+.next a:hover{color:var(--soft)}
+footer{background:var(--ink);color:#8a8a8a}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding-block:20px;font-size:12.5px}
+
+
+/* ===== 01 MOUNTAIN ===== */
+.prop{border-top:1px solid var(--ink);padding-block:clamp(56px,8vw,112px)}
+.p-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px clamp(32px,6vw,96px);align-items:end;margin-bottom:clamp(36px,5vw,64px)}
+.p-tag{font-family:Raleway,sans-serif;font-size:12.5px;font-weight:500;letter-spacing:.02em}
+.p-tag span{color:var(--soft);font-weight:400;letter-spacing:0;margin-left:10px}
+.p-head h2{font-size:clamp(22px,2.2vw,28px);margin-top:14px}
+.p-head .place{font-family:Raleway,sans-serif;color:var(--soft);font-size:12.5px;margin-top:12px}
+.p-head p{margin:0;font-size:13.5px;line-height:1.85;max-width:34em}
+
+/* 지도 다이어그램 */
+.dia{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,80px);align-items:start}
+.map{position:relative;aspect-ratio:900/2167;max-height:calc(100svh - 110px);margin-inline:auto;width:100%;max-width:calc((100svh - 110px)*900/2167)}
+.map img{width:100%;height:100%;object-fit:cover}
+.mk{position:absolute;transform:translate(-50%,-50%);border:0;cursor:pointer;display:grid;place-items:center;font:500 12.5px/1 Raleway,sans-serif;color:#fff;background:#2f6fa8;box-shadow:0 0 0 3px rgba(255,255,255,.85),0 4px 12px rgba(0,0,0,.25);transition:transform .25s,opacity .25s,background .25s;min-width:24px;height:24px;padding:0 7px;font-size:12px}
+.mk.g{border-radius:50%;width:24px;padding:0}
+.mk.f{border-radius:3px}
+.mk[aria-pressed=true]{background:var(--ink);transform:translate(-50%,-50%) scale(1.25)}
+.mk.dim{opacity:.28}
+.mk:focus-visible{outline:2px solid var(--yel);outline-offset:4px}
+.panel{position:sticky;top:88px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.chip{min-height:40px;padding:0 16px;border:1px solid var(--ink);border-radius:999px;background:none;font:400 12.5px Raleway,sans-serif;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chip i{display:inline-block;width:12px;height:12px;background:#2f6fa8}
+.chip i.g{border-radius:50%}
+.chip i.f{width:16px;height:8px;border-radius:2px}
+.chip[aria-pressed=true] i{box-shadow:0 0 0 1.5px var(--bg)}
+.card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;border-top:1px solid var(--ink);padding-top:20px}
+.card .ins{aspect-ratio:900/1082;background:var(--tile);overflow:hidden}
+.card .ins img{width:100%;height:100%;object-fit:cover}
+.card .no{font:400 clamp(22px,2.2vw,28px)/1 Raleway,sans-serif}
+.card .ty{font-family:Raleway,sans-serif;font-size:12.5px;font-weight:500;letter-spacing:.02em;margin:14px 0 4px}
+.card h3{font-size:18px;margin:0 0 12px}
+.card p{margin:0;font-size:13.5px;line-height:1.8}
+.list{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+.list button{width:100%;display:grid;grid-template-columns:2em minmax(0,1fr) auto;gap:8px;align-items:center;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:11px 0;font:400 13.5px Raleway,sans-serif;color:var(--ink);cursor:pointer;min-height:44px}
+.list button span:last-child{color:var(--soft);font-size:12.5px}
+.list button[aria-pressed=true]{font-weight:500}
+.list button.dim{opacity:.35}
+
+/* 두 유형 */
+.types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:clamp(72px,10vw,140px)}
+.type .pic{display:flex;align-items:end;gap:16px;border-bottom:1px solid var(--ink);padding-bottom:14px;margin-bottom:18px}
+.type .pic svg{width:96px;height:56px;flex:none}
+.type .pic h3{font-size:clamp(22px,2.2vw,28px)}
+.type .pic h3 small{display:block;font:400 12.5px Raleway,sans-serif;color:var(--soft);margin-bottom:6px;letter-spacing:.02em}
+.type p{margin:0 0 20px;font-size:13.5px;line-height:1.8;max-width:32em}
+.type .ph{aspect-ratio:3/2;overflow:hidden;background:var(--tile)}
+.type .ph img{width:100%;height:100%;object-fit:cover}
+
+/* 단면·큰 렌더 */
+.secfig{margin:clamp(72px,10vw,140px) 0 0}
+.secfig img{width:100%;mix-blend-mode:multiply}
+.secfig figcaption,.bleed figcaption{font-family:Raleway,sans-serif;font-size:12.5px;font-weight:400;color:var(--soft);text-align:right;padding-top:10px}
+.bleed{margin:clamp(72px,10vw,140px) calc(50% - 50vw) 0;}
+.bleed img{width:100%;height:min(88svh,980px);object-fit:cover}
+.bleed figcaption{padding-inline:max(5vw,16px)}
+
+@media(max-width:900px){
+  .p-head,.dia,.types{grid-template-columns:minmax(0,1fr)}
+  .panel{position:static}
+  .map{max-height:none;max-width:420px}
+}
+@media(max-width:560px){.card,.list{grid-template-columns:minmax(0,1fr)}}
+
+/* ===== 02 CLIFF ===== */
+.bleed.top{margin-top:0}
+#cliff{padding-bottom:clamp(32px,4vw,56px)}
+.seq{display:flex;flex-direction:column-reverse;gap:clamp(20px,3vw,36px);margin-top:clamp(72px,10vw,140px)}
+.steps{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(16px,2.4vw,32px)}
+.steps button{width:100%;height:100%;display:grid;grid-template-columns:2.2em minmax(0,1fr);align-content:start;gap:6px 8px;text-align:left;background:none;border:0;padding:16px 0 0;color:var(--ink);cursor:pointer;font:inherit;opacity:.55;transition:opacity .25s}
+.steps button[aria-pressed=true]{opacity:1}
+.steps b{font:400 12.5px Raleway,sans-serif;color:var(--soft);padding-top:3px}
+.steps strong{font:400 15px Raleway,sans-serif}
+.steps span{grid-column:2;font-size:13.5px;line-height:1.7;color:var(--soft)}
+.steps button[aria-pressed=true] b{color:#2f6fa8}
+.secwrap{position:relative}
+.secwrap img{width:100%;mix-blend-mode:multiply}
+.dot{position:absolute;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;border:0;display:grid;place-items:center;font:500 12px Raleway,sans-serif;color:#fff;background:#2f6fa8;box-shadow:0 0 0 3px rgba(238,237,232,.95);cursor:pointer;transition:transform .25s,background .25s}
+.dot[aria-pressed=true]{background:var(--ink);transform:translate(-50%,-50%) scale(1.25)}
+.secwrap figcaption{font-family:Raleway,sans-serif;font-size:12.5px;color:var(--soft);text-align:right;padding-top:10px}
+.duo{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(12px,1.6vw,20px);margin-top:clamp(72px,10vw,140px);align-items:end}
+.duo figure{margin:0}
+.duo img{width:100%;height:auto}
+.duo .dv{display:flex;flex-direction:column;gap:14px}
+.duo .dv p{margin:0;font-size:13.5px;line-height:1.8}
+.duo figcaption,.siterow figcaption{font-family:Raleway,sans-serif;font-size:12.5px;color:var(--soft);text-align:right;padding-top:10px}
+.siterow{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,3fr);gap:clamp(12px,1.6vw,20px);margin-top:clamp(56px,8vw,112px);align-items:end}
+.siterow figure{margin:0}
+.rks div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,20px)}
+.rks img{aspect-ratio:3/4;object-fit:cover;width:100%}
+.siterow .pl img{width:100%;mix-blend-mode:multiply}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px}.duo{grid-template-columns:minmax(0,1fr)}.siterow{grid-template-columns:minmax(0,1fr)}}
+
+/* ===== 03 BEACH ===== */
+.b-duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.6vw,20px)}
+.b-duo img{width:100%;aspect-ratio:512/230;object-fit:cover}
+.b-duo figure{margin:0}
+.b-duo figcaption,.b-site figcaption{font-family:Raleway,sans-serif;font-size:12.5px;color:var(--soft);text-align:right;padding-top:10px}
+.b-site{margin:clamp(72px,10vw,140px) 0 0;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:clamp(28px,5vw,72px);align-items:end}
+.b-site p{margin:0;font-size:13.5px;line-height:1.8}
+.b-site img{width:100%;mix-blend-mode:multiply}
+.plans{margin-top:clamp(72px,10vw,140px);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:clamp(28px,5vw,72px);align-items:start}
+.tabs{display:flex;gap:8px;margin-bottom:24px}
+.prog{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.prog li{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:4px 8px;padding:12px 0;border-bottom:1px solid var(--line)}
+.prog b{font:400 12.5px Raleway,sans-serif;color:var(--soft);padding-top:3px}
+.prog strong{font:400 15px Raleway,sans-serif}
+.prog span{grid-column:2;font-size:13.5px;line-height:1.7;color:var(--soft)}
+.planimg{position:relative}
+.planimg img{width:100%;mix-blend-mode:multiply}
+.planimg figcaption{font-family:Raleway,sans-serif;font-size:12.5px;color:var(--soft);text-align:right;padding-top:10px}
+@media(max-width:900px){.b-site,.plans{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.b-duo{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){
+  .intro{grid-template-columns:minmax(0,1fr);align-items:start}
+  .sites{grid-template-columns:minmax(0,1fr);gap:56px}
+  .site .ph{aspect-ratio:16/10}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.site .ph img{transition:none}}
+
+/* 표지 글씨: 다른 작품 표지와 같은 위계, 보조선 없음 (배치·다이어그램 크기는 그대로) */
+.intro .meta{display:flex;flex-wrap:wrap;gap:4px 18px;border:0;margin:0 0 clamp(48px,7vw,104px);padding:0;max-width:none}
+.intro .meta li{border:0;padding:0;font-size:12.5px;line-height:1.6;color:var(--soft)}
+.intro .num{font-size:14px;color:var(--soft);margin-bottom:10px}
+.intro h1{font-size:clamp(26px,2.5vw,36px);line-height:1.1;margin:0}
+.intro .sub{font-size:13px;margin-top:10px}
+.intro .lede{font-size:12.5px;line-height:1.75;color:#45433f}
+
+/* 정보 줄: 기간 | Academic Project / Team Project */
+.intro .meta{display:grid;grid-template-columns:max-content max-content;column-gap:18px;row-gap:4px;justify-content:start}.intro .meta li:first-child{grid-row:span 2}
+
+/* 정보 줄 오른쪽 정렬: 아래 문단 폭에 맞춤 */
+.intro .meta{grid-template-columns:max-content minmax(0,1fr);width:100%}.intro .meta li:not(:first-child){text-align:right}.intro .meta{width:max(250px,calc((min(100vw,1280px) - 2*max(5vw,16px) - clamp(28px,3.4vw,52px))*.37/1.37));max-width:100%}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <a class="logo" href="../index.html">김선호</a>
+  <nav class="menu">
+    <a href="../index.html#works" aria-current="page">Works</a>
+    <a href="../index.html#about">About</a>
+    <a href="../index.html#contact">Contact</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <section class="intro">
+    <div>
+      <ul class="meta">
+        <li>24.05 – 24.08</li>
+        <li>Academic Project</li>
+        <li>Team Project</li>
+      </ul>
+      <div class="num">V</div>
+      <h1>IMMERSED<br>IN NATURE</h1>
+      <div class="sub">Three landscape proposals on the Gyeongju coast</div>
+    </div>
+    <p class="lede j" lang="en">A series of landscape-led proposals explores how architecture can intensify our relationship with nature. Terraced water spaces inhabit the mountain, a coastal retreat brings the body close to rock and sea, and a media art centre introduces a cultural gateway to the beach.</p>
+  </section>
+
+  <div class="transect" aria-label="산에서 해변, 절벽으로 이어지는 지형 단면 다이어그램" role="img"><svg id="tr"></svg></div>
+
+  <section class="sites" aria-label="세 사이트">
+    <article class="site">
+      <div class="ph"><img src="../images/immersed/site-mountain.jpg" alt="마우나 오션 관광단지 일대 산지 항공사진" style="object-position:55% 50%"></div>
+      <div class="tag">01 / MOUNTAIN <span>Resort</span></div>
+      <h2>Mauna Ocean Resort</h2>
+      <div class="place">Sindae-ri, Yangnam-myeon, Gyeongju</div>
+      <p class="j" lang="en">Follow the terrain. Valleys and ridges become the ground for terraced water spaces, settling the resort into the forest instead of clearing it.</p>
+      <dl>
+        <div><dt>Site area</dt><dd>approx. 6,419,000 m²</dd></div>
+        <div><dt>Keywords</dt><dd>Valley · Ridge · Water</dd></div>
+      </dl>
+    </article>
+    <article class="site">
+      <div class="ph"><img src="../images/immersed/site-cliff.jpg" alt="지경연수원 일대 해안 절벽 항공사진" style="object-position:78% 50%"></div>
+      <div class="tag">02 / CLIFF <span>Observatory</span></div>
+      <h2>Jigyeong Coast</h2>
+      <div class="place">Suryeom-ri, Yangnam-myeon, Gyeongju</div>
+      <p class="j" lang="en">Approach the water. Between rock and horizon, the sea is no longer only seen but heard, touched and entered.</p>
+      <dl>
+        <div><dt>Site area</dt><dd>approx. 5,842 m²</dd></div>
+        <div><dt>Keywords</dt><dd>Rock · Wave · Level change</dd></div>
+      </dl>
+    </article>
+    <article class="site">
+      <div class="ph"><img src="../images/immersed/site-beach.jpg" alt="관성해변 일대 항공사진" style="object-position:52% 50%"></div>
+      <div class="tag">03 / BEACH <span>Art Centre</span></div>
+      <h2>Gwanseong Beach</h2>
+      <div class="place">Suryeom-ri, Yangnam-myeon, Gyeongju</div>
+      <p class="j" lang="en">Connect nature and culture. A media art centre gives the beach entrance a clear presence and orders the layers of road, village, pine grove and shore.</p>
+      <dl>
+        <div><dt>Site area</dt><dd>approx. 16,743 m²</dd></div>
+        <div><dt>Keywords</dt><dd>Horizon · Pine grove · Shore</dd></div>
+      </dl>
+    </article>
+  </section>
+
+
+  <section class="prop" id="mountain">
+    <div class="p-head">
+      <div>
+        <div class="p-tag">01 / MOUNTAIN<span>Resort</span></div>
+        <h2>Resort</h2>
+        <div class="place">Mauna Ocean Resort, Gyeongju</div>
+      </div>
+      <p class="j" lang="en">Mountains divide the water and valleys carry it. Across the resort, each building is decided by one question: does the water gather here, or does it flow? Where it gathers, round buildings hold it in pools. Where it flows, linear buildings step down the slope so it can keep moving.</p>
+    </div>
+
+    <div class="dia">
+      <div class="map" id="map">
+        <img src="../images/immersed/m-map.jpg" alt="마우나 오션 관광단지 등고선 지도와 6개 제안지">
+      </div>
+      <div class="panel">
+        <div class="filters" role="group" aria-label="유형 보기">
+          <button class="chip" data-f="all" aria-pressed="true">All sites</button>
+          <button class="chip" data-f="g" aria-pressed="false"><i class="g"></i>Gather · Circular</button>
+          <button class="chip" data-f="f" aria-pressed="false"><i class="f"></i>Flow · Linear</button>
+        </div>
+        <div class="card" id="card" aria-live="polite">
+          <div class="ins"><img id="cImg" src="../images/immersed/m-site3.jpg" alt=""></div>
+          <div>
+            <div class="no" id="cNo">03</div>
+            <div class="ty" id="cTy">GATHER · CIRCULAR</div>
+            <h3 id="cH">Three basins</h3>
+            <p class="j" lang="en" id="cP"></p>
+          </div>
+        </div>
+        <ul class="list" id="list"></ul>
+      </div>
+    </div>
+
+    <div class="types">
+      <article class="type">
+        <div class="pic">
+          <svg viewBox="0 0 96 56" aria-hidden="true"><g fill="none" stroke="#141414" stroke-width="1.2"><path d="M4 8 L34 26 M4 48 L34 32 M92 8 L62 26 M92 48 L62 32" stroke-dasharray="3 3"/><circle cx="48" cy="28" r="14"/></g><circle cx="48" cy="28" r="9" fill="#2f6fa8"/></svg>
+          <h3><small>WHERE WATER GATHERS</small>Circular</h3>
+        </div>
+        <p class="j" lang="en">On gentle ground where streams meet, round buildings collect the water. Their rims become pools, and clusters of circles spread across the slope like drops settling into the forest.</p>
+        <div class="ph"><img src="../images/immersed/m-gather.jpg" alt="숲 경사면에 놓인 원형 리조트 건물들 렌더"></div>
+      </article>
+      <article class="type">
+        <div class="pic">
+          <svg viewBox="0 0 96 56" aria-hidden="true"><path d="M2 6 H26 V20 H50 V34 H74 V48 H94" fill="none" stroke="#141414" stroke-width="1.2"/><path d="M8 10 H24 M32 24 H48 M56 38 H72" stroke="#2f6fa8" stroke-width="4"/><path d="M26 12 v6 M50 26 v6 M74 40 v6" stroke="#2f6fa8" stroke-width="1.2" stroke-dasharray="2 2"/></svg>
+          <h3><small>WHERE WATER FLOWS</small>Linear</h3>
+        </div>
+        <p class="j" lang="en">In steep valleys the water must keep moving. Long linear buildings fit into the valley like a dam, stepping down level by level so water spills from one terrace pool to the next.</p>
+        <div class="ph"><img src="../images/immersed/m-flow.jpg" alt="골짜기를 따라 단차를 두고 내려가는 직선형 리조트 건물 렌더"></div>
+      </article>
+    </div>
+
+    <figure class="secfig">
+      <img src="../images/immersed/m-section.jpg" alt="경사지를 따라 단차를 두고 내려가는 리조트 개념 단면도. 각 층마다 수공간이 있다">
+      <figcaption>Concept section · Hotel, gallery, café and spa step down the valley, each level holding its own water</figcaption>
+    </figure>
+  </section>
+  <figure class="bleed">
+    <img src="../images/immersed/m-pool.jpg" alt="숲 위로 이어지는 인피니티 풀과 리조트 테라스 렌더">
+    <figcaption>Terrace pools above the forest</figcaption>
+  </figure>
+
+
+  <section class="prop" id="cliff">
+    <div class="p-head">
+      <div>
+        <div class="p-tag">02 / CLIFF<span>Observatory</span></div>
+        <h2>Observatory</h2>
+        <div class="place">Jigyeong Coast, Gyeongju</div>
+      </div>
+      <p class="j" lang="en">The sea along this rocky coast is striking but hard to reach. Using the drop of the cliff, the building stacks an observatory, a diving platform and pools, so the sea is not only seen but heard, smelled and touched. Shaped after the surrounding rocks, its curves narrow as they descend, as if slowly absorbed into the landscape.</p>
+    </div>
+  </section>
+  <figure class="bleed top">
+    <img src="../images/immersed/c-main.jpg" alt="바위 사이 해변에 선 곡선 띠 형태의 전망대 건물 렌더">
+    <figcaption>An observatory shaped after the rocks</figcaption>
+  </figure>
+  <div class="wrap-inner">
+    <div class="seq">
+      <ol class="steps" id="steps">
+        <li><button data-s="1" aria-pressed="true"><b>01</b><strong>Look</strong><span>Viewing seats at the top open toward the horizon, above the rocks and the waves.</span></button></li>
+        <li><button data-s="2" aria-pressed="false"><b>02</b><strong>Leap</strong><span>A diving board projects from the façade. The drop of the cliff becomes part of the experience.</span></button></li>
+        <li><button data-s="3" aria-pressed="false"><b>03</b><strong>Float</strong><span>An infinity pool at the foot of the building brings the sea inland, level with the horizon.</span></button></li>
+        <li><button data-s="4" aria-pressed="false"><b>04</b><strong>Touch</strong><span>Beyond the pool, the ground slopes over the rocks to the sea itself.</span></button></li>
+      </ol>
+      <figure class="secwrap" id="secwrap">
+        <img src="../images/immersed/c-section.jpg" alt="절벽에 놓인 건물 단면도. 위에서부터 관람석, 다이빙대, 인피니티 풀, 바다로 이어진다">
+        <button class="dot" data-s="1" style="left:30.5%;top:20%" aria-label="01 Look">1</button>
+        <button class="dot" data-s="2" style="left:36.4%;top:37.8%" aria-label="02 Leap">2</button>
+        <button class="dot" data-s="3" style="left:48.9%;top:67.6%" aria-label="03 Float">3</button>
+        <button class="dot" data-s="4" style="left:89.1%;top:73%" aria-label="04 Touch">4</button>
+        <figcaption>Section · From the viewing deck to the sea</figcaption>
+      </figure>
+    </div>
+
+    <div class="duo">
+      <figure><img src="../images/immersed/c-beach.jpg" alt="해변에서 바라본 절벽 속 건물과 풀 렌더"><figcaption>From the beach</figcaption></figure>
+      <div class="dv">
+        <p class="j" lang="en">The diving platform turns the height of the cliff into play. Visitors step off the striped façade straight toward the water below.</p>
+        <figure><img src="../images/immersed/c-dive.jpg" alt="건물 끝에서 바다로 다이빙하는 사람들 렌더"><figcaption>Diving platform</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="siterow">
+      <figure class="pl"><img src="../images/immersed/c-plan.jpg" alt="지경 해안 배치도. 파란색이 제안 건물"><figcaption>Site plan</figcaption></figure>
+      <figure class="rks"><div><img src="../images/immersed/c-rock1.jpg" alt="자갈 해변과 바다"><img src="../images/immersed/c-rock2.jpg" alt="두 바위 사이로 보이는 바다"><img src="../images/immersed/c-rock3.jpg" alt="바위에 부서지는 파도"></div><figcaption>Existing coast</figcaption></figure>
+    </div>
+  </div>
+
+
+  <section class="prop" id="beach">
+    <div class="p-head">
+      <div>
+        <div class="p-tag">03 / BEACH<span>Art Centre</span></div>
+        <h2>Art Centre</h2>
+        <div class="place">Mauna Media Art Centre, Sindae-ri, Gyeongju</div>
+      </div>
+      <p class="j" lang="en">Set at the entrance of Mauna, the media art centre is both a symbol of the resort and a signpost for arriving visitors. Like a gateway where the future meets nature, its curving volumes invite people into spaces where technology and emotion come together. From morning to evening the changing light reshapes the building, and its form becomes its identity.</p>
+    </div>
+
+    <div class="b-duo">
+      <figure><img src="../images/immersed/b-aerial.jpg" alt="바다를 배경으로 언덕 위에 놓인 붉은 벽돌 아트센터 조감 렌더"><figcaption>Toward the sea</figcaption></figure>
+      <figure><img src="../images/immersed/b-street.jpg" alt="도로에서 본 곡면 벽돌 아트센터 렌더"><figcaption>Ground-floor entrance</figcaption></figure>
+    </div>
+
+    <div class="b-site">
+      <p class="j" lang="en">The centre stands on Dongnam-ro, at the way into the resort. It greets visitors as they arrive and marks the entrance to Mauna, while its media plaza and walking paths open to the landscape around it.</p>
+      <figure><img src="../images/immersed/b-site.jpg" alt="도로 굽이에 놓인 아트센터 배치도"><figcaption>Site plan</figcaption></figure>
+    </div>
+
+    <div class="plans">
+      <div>
+        <div class="tabs" role="group" aria-label="층 선택">
+          <button class="chip" data-l="2" aria-pressed="true">Ground floor</button>
+          <button class="chip" data-l="1" aria-pressed="false">Basement</button>
+        </div>
+        <ul class="prog" id="prog"></ul>
+      </div>
+      <figure class="planimg">
+        <img id="planImg" src="../images/immersed/b-plan2.jpg" alt="지상층 평면도">
+        <figcaption id="planCap">Ground floor plan</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <nav class="next" aria-label="이전·다음 작품">
+    <a href="04.html">← <span>IV</span> MOBILITY × ARCHITECTURE</a>
+    <a href="06.html"><span>VI</span> PAVILION →</a>
+  </nav>
+</main>
+
+<footer><div class="wrap"><span>© 2026 김선호</span><a href="#">Top ↑</a></div></footer>
+
+<script>
+{
+  /* 산 → 해변 → 절벽 지형 단면. 좌표는 상자 비율(0~1) */
+  const svg = document.getElementById("tr");
+  const A = [[0,.34],[.035,.24],[.07,.3],[.11,.13],[.15,.27],[.19,.2],[.235,.36],[.28,.31],[.33,.44],[.38,.5],[.43,.52],[.48,.5],[.52,.47],[.555,.455]];
+  const FACE = [[.559,.5],[.562,.56],[.568,.6],[.566,.65],[.572,.685],[.582,.703]];
+  const B = [[.582,.703],[.62,.708],[.66,.713],[.7,.72],[.74,.745],[.8,.8],[.87,.855],[.94,.885],[1,.9]];
+  const G = [...A, ...FACE, ...B.slice(1)];
+  const SEA = .72;
+  const MARK = [[.11,"01","Mountain","Resort"],[.555,"02","Cliff","Observatory"],[.645,"03","Beach","Art Centre"]];
+  const yAt = x => { for (let i = 1; i < G.length; i++) if (G[i][0] >= x) { const [x0,y0] = G[i-1], [x1,y1] = G[i]; return y0 + (y1 - y0) * (x - x0) / (x1 - x0); } return G[G.length-1][1]; };
+  const smooth = (P, move) => { let d = move ? `M${P[0][0]},${P[0][1]}` : ""; for (let i = 0; i < P.length - 1; i++) { const p0 = P[i-1] || P[i], p1 = P[i], p2 = P[i+1], p3 = P[i+2] || p2; d += ` C${(p1[0]+(p2[0]-p0[0])/6).toFixed(1)},${(p1[1]+(p2[1]-p0[1])/6).toFixed(1)} ${(p2[0]-(p3[0]-p1[0])/6).toFixed(1)},${(p2[1]-(p3[1]-p1[1])/6).toFixed(1)} ${p2[0]},${p2[1]}`; } return d; };
+  const draw = () => {
+    const W = svg.clientWidth, H = svg.clientHeight; if (!W) return;
+    const top = 46, T = ([x,y]) => [+(x*W).toFixed(1), +(top + y*(H-top)).toFixed(1)];
+    const sy = top + SEA*(H-top);
+    /* 산과 해안 평지는 부드럽게, 절벽 면은 꺾인 직선으로, 만과 해변은 다시 부드럽게 */
+    const line = smooth(A.map(T), true) + FACE.map(T).map(([x,y]) => ` L${x},${y}`).join("") + smooth(B.map(T), false);
+    let s = `<rect x="${(.68*W).toFixed(1)}" y="${sy.toFixed(1)}" width="${(.32*W).toFixed(1)}" height="${(H-sy).toFixed(1)}" fill="var(--sea)"/>`;
+    for (let k = 1; k < 4; k++) { const y = sy + k*(H-sy)/4.5; s += `<line x1="${(.76*W).toFixed(1)}" y1="${y.toFixed(1)}" x2="${W}" y2="${y.toFixed(1)}" stroke="#9fb5b5" stroke-width=".6" stroke-dasharray="${4+k*3} ${6+k*4}"/>`; }
+    s += `<path d="${line} L${W},${H} L0,${H} Z" fill="var(--ground)"/>`;
+    s += `<path d="${line}" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/>`;
+    s += `<line x1="${(.7*W).toFixed(1)}" y1="${sy.toFixed(1)}" x2="${W}" y2="${sy.toFixed(1)}" stroke="var(--ink)" stroke-width=".7"/>`;
+    /* 산의 나무: 짧은 수직선 */
+    let seed = 7; const r = () => (seed = seed*16807 % 2147483647) / 2147483647;
+    for (let x = .005; x < .54; x += .0065 + r()*.006) { const gx = x*W, gy = top + yAt(x)*(H-top), h = 5 + r()*7; s += `<line x1="${gx.toFixed(1)}" y1="${gy.toFixed(1)}" x2="${gx.toFixed(1)}" y2="${(gy-h).toFixed(1)}" stroke="var(--ink)" stroke-width=".7" opacity=".55"/>`; }
+    /* 해변 모래: 작은 점 */
+    for (let x = .585; x < .7; x += .004) { const gx = x*W, gy = top + yAt(x)*(H-top) + 3 + r()*5; s += `<circle cx="${gx.toFixed(1)}" cy="${gy.toFixed(1)}" r=".8" fill="var(--ink)" opacity=".35"/>`; }
+    /* 표지 */
+    MARK.forEach(([x,n,a,b], i) => {
+      const gx = x*W, gy = top + yAt(x)*(H-top), anchor = "start", dx = anchor === "end" ? -8 : 8;
+      s += `<line x1="${gx.toFixed(1)}" y1="${(gy-6).toFixed(1)}" x2="${gx.toFixed(1)}" y2="4" stroke="var(--ink)" stroke-width=".7" stroke-dasharray="2 3"/>`;
+      s += `<circle cx="${gx.toFixed(1)}" cy="${gy.toFixed(1)}" r="3.5" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.2"/>`;
+      const ly = W < 640 && i === 2 ? 36 : 15;
+      s += `<text class="lab" x="${(gx+dx).toFixed(1)}" y="${ly}" text-anchor="${anchor}">${n} ${a}</text>`;
+      if (W >= 520) s += `<text class="lab2" x="${(gx+dx).toFixed(1)}" y="32" text-anchor="${anchor}">${b}</text>`;
+    });
+    if (W >= 520) s += `<text class="lab2" x="${(W-4).toFixed(1)}" y="${(sy-8).toFixed(1)}" text-anchor="end">East Sea</text>`;
+    svg.innerHTML = s;
+  };
+  const trRo = new ResizeObserver(draw); trRo.observe(svg);
+}
+
+{
+  /* 01 MOUNTAIN: 6개 제안지 지도 다이어그램 */
+  const SITES = [
+    {n:1, t:"f", x:.455, y:.1005, h:"Valley channel", p:"A steep valley carries water down to the main stream. Linear terraces step down with it so the water keeps moving."},
+    {n:2, t:"f", x:.632, y:.145, h:"Upper valley", p:"A narrow upper valley. A single stepped bar follows the watercourse along the contour."},
+    {n:3, t:"g", x:.302, y:.3158, h:"Three basins", p:"Three shallow basins on a gentle slope. Clusters of round pools hold the water that collects in each of them."},
+    {n:4, t:"g", x:.1723, y:.5375, h:"Hollow by the stream", p:"A broad hollow beside the main stream. Overlapping circles gather the water into a chain of pools."},
+    {n:5, t:"f", x:.4694, y:.6251, h:"Valley to pools", p:"Linear terraces carry the water down the valley and release it into round pools gathered at its foot."},
+    {n:6, t:"f", x:.7843, y:.8695, h:"Fan of valleys", p:"Several valleys meet near the road. Angled linear blocks follow each one and keep the runoff flowing."}
+  ];
+  const TY = {g:"GATHER · CIRCULAR", f:"FLOW · LINEAR"};
+  const map = document.getElementById("map"), list = document.getElementById("list");
+  SITES.forEach(s => {
+    const b = document.createElement("button");
+    b.className = "mk " + s.t; b.style.left = (s.x*100) + "%"; b.style.top = (s.y*100) + "%";
+    b.textContent = s.n; b.setAttribute("aria-label", "Site " + s.n + ", " + TY[s.t]); b.dataset.n = s.n;
+    map.appendChild(b); s.mk = b;
+    const li = document.createElement("li"), lb = document.createElement("button");
+    lb.dataset.n = s.n;
+    const a = document.createElement("span"); a.textContent = String(s.n).padStart(2,"0");
+    const c = document.createElement("span"); c.textContent = s.h;
+    const d = document.createElement("span"); d.textContent = s.t === "g" ? "Gather" : "Flow";
+    lb.append(a, c, d); li.appendChild(lb); list.appendChild(li); s.lb = lb;
+  });
+  const card = document.getElementById("card");
+  const pick = (n, scroll) => {
+    const s = SITES.find(v => v.n === n);
+    SITES.forEach(v => { const on = v === s; v.mk.setAttribute("aria-pressed", on); v.lb.setAttribute("aria-pressed", on); });
+    document.getElementById("cImg").src = "../images/immersed/m-site" + n + ".jpg";
+    document.getElementById("cImg").alt = "제안지 " + n + " 확대 배치도";
+    document.getElementById("cNo").textContent = String(n).padStart(2,"0");
+    document.getElementById("cTy").textContent = TY[s.t];
+    document.getElementById("cH").textContent = s.h;
+    document.getElementById("cP").textContent = s.p;
+    if (scroll && matchMedia("(max-width:900px)").matches) card.scrollIntoView({behavior:"smooth", block:"nearest"});
+  };
+  const filt = f => {
+    document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c.dataset.f === f));
+    SITES.forEach(s => { const dim = f !== "all" && s.t !== f; s.mk.classList.toggle("dim", dim); s.lb.classList.toggle("dim", dim); });
+    if (f !== "all") { const cur = SITES.find(s => s.mk.getAttribute("aria-pressed") === "true"); if (cur && cur.t !== f) pick(SITES.find(s => s.t === f).n); }
+  };
+  map.addEventListener("click", e => { const b = e.target.closest(".mk"); if (b) pick(+b.dataset.n, true); });
+  list.addEventListener("click", e => { const b = e.target.closest("button"); if (b) pick(+b.dataset.n); });
+  document.querySelector(".filters").addEventListener("click", e => { const b = e.target.closest(".chip"); if (b) filt(b.dataset.f); });
+  pick(3);
+}
+
+{
+  /* 02 CLIFF: 단면 위 순서 */
+  const steps = document.querySelectorAll("#steps button"), dots = document.querySelectorAll("#secwrap .dot");
+  const setStep = n => { steps.forEach(b => b.setAttribute("aria-pressed", b.dataset.s === n)); dots.forEach(b => b.setAttribute("aria-pressed", b.dataset.s === n)); };
+  steps.forEach(b => b.addEventListener("click", () => setStep(b.dataset.s)));
+  dots.forEach(b => b.addEventListener("click", () => setStep(b.dataset.s)));
+  setStep("1");
+}
+
+{
+  /* 03 BEACH: 층별 평면 */
+  const L = {
+    1: [["Gallery Room","A large open room for changing exhibitions."],["Mirror Room","Mirrored panels multiply bodies and light."],["Café","A place to pause between the exhibitions."],["Media Exhibition","Projection and screen-based works."]],
+    2: [["VR Experience","Cutting-edge VR and AI media experiences for visitors."],["Virtual Studio A","A virtual studio for creative work and production."],["Virtual Studio B","A second virtual studio for creation and recording."]]
+  };
+  const prog = document.getElementById("prog"), img = document.getElementById("planImg"), cap = document.getElementById("planCap");
+  const setL = n => {
+    document.querySelectorAll(".tabs .chip").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === String(n)));
+    const nm = n === 2 ? "Ground floor" : "Basement";
+    img.src = "../images/immersed/b-plan" + n + ".jpg"; img.alt = (n === 2 ? "지상층" : "지하층") + " 평면도"; cap.textContent = nm + " plan";
+    prog.innerHTML = "";
+    L[n].forEach(([t, d], i) => { const li = document.createElement("li"), b = document.createElement("b"), st = document.createElement("strong"), sp = document.createElement("span"); b.textContent = String(i+1).padStart(2,"0"); st.textContent = t; sp.textContent = d; li.append(b, st, sp); prog.appendChild(li); });
+  };
+  document.querySelector(".tabs").addEventListener("click", e => { const b = e.target.closest(".chip"); if (b) setL(+b.dataset.l); });
+  setL(2);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SHOW OFFICE · 김선호</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=Raleway:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<style>/* typo-done */
+/* VOICE  작품 상세: 브랜드 오피스를 전시하듯
+   IDEA   층을 쌓은 오피스 = 다이슨 제품처럼 띠가 감긴 원통. 띠를 누르면 그 층이 열린다
+   PICTURE 분해 액소노메트릭 위 4개 층 묶음 + 층별 평면
+   COLOUR 종이 회백색, 먹색, 다이슨 마젠타(#b0189c)를 포인트로
+   TYPE   Raleway + Inter Tight
+   LAYOUT 정보+야경 / 컨셉 / 형태 과정 / 층별 프로그램 / 내부 / 도면 / 모형 */
+:root{color-scheme:light;--bg:#eeede8;--ink:#141414;--soft:#68665f;--line:#d9d7d0;--tile:#e3e1db;--mag:#b0189c;--yel:#d9a20b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 13.5px/1.8 "Inter Tight","Noto Sans KR",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:1280px;margin:0 auto;padding:0 max(5vw,16px)}
+h1,h2,h3{font-family:Raleway,"Inter Tight",sans-serif;font-weight:400;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+body::after{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.55;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1  0 0 0 0 .09  0 0 0 0 .08  0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+header{position:sticky;top:0;z-index:5;background:rgba(238,237,232,.86);backdrop-filter:blur(10px)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px;min-height:64px}
+.logo{font-weight:500;margin-right:auto;letter-spacing:-.01em}
+.menu{display:flex;flex-wrap:wrap;gap:4px 28px;font-size:13.5px}
+.menu a{padding:10px 0;color:var(--soft);transition:color .2s}
+.menu a:hover,.menu a[aria-current]{color:var(--ink)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--yel);outline-offset:4px}
+p.j{text-align:justify;text-align-last:left;hyphens:auto;-webkit-hyphens:auto}
+figure{margin:0}
+figcaption{font-family:Raleway,sans-serif;font-size:12.5px;font-weight:400;color:var(--soft);text-align:right;padding-top:10px}
+
+/* 첫 화면 */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:32px clamp(24px,4vw,64px);padding-block:clamp(24px,4vw,48px) clamp(56px,8vw,112px)}
+.info{display:flex;flex-direction:column;justify-content:space-between;gap:40px;padding-top:clamp(8px,5vw,72px)}
+.num{font-family:Raleway,sans-serif;font-size:clamp(22px,2.2vw,28px)}
+.hero h1{font-size:clamp(26px,2.5vw,36px);margin-top:6px}
+.sub{font-family:Raleway,sans-serif;color:var(--soft);font-size:13.5px;line-height:1.6;margin-top:18px}
+.meta{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink);font-family:Raleway,"Inter Tight",sans-serif}
+.meta li{padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.6;font-weight:400}
+.lede{font-size:13.5px;line-height:1.85;margin:0}
+.hero .ph{height:min(calc(100svh - 120px),760px);min-height:420px;overflow:hidden;background:#222}
+.hero .ph img{width:100%;height:100%;object-fit:cover;object-position:40% 50%}
+/* 컨셉 */
+.concept{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+.concept h3{font:500 12.5px Raleway,sans-serif;letter-spacing:.04em;border-bottom:1px solid var(--ink);padding-bottom:10px;margin-bottom:6px}
+.concept ul{list-style:none;margin:0;padding:0}
+.concept li{display:grid;grid-template-columns:2em minmax(0,1fr);gap:4px 8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.concept li b{font:400 12.5px Raleway,sans-serif;color:var(--soft);padding-top:3px}
+.concept li strong{font:400 13.5px Raleway,sans-serif}
+.concept li span{grid-column:2;font-size:13.5px;line-height:1.65;color:var(--soft)}
+.facts{width:100%;border-collapse:collapse;font-size:13.5px}
+.facts th{text-align:left;font:400 12.5px Raleway,sans-serif;color:var(--soft);padding:9px 0;border-bottom:1px solid var(--line);width:8em;vertical-align:top}
+.facts td{padding:9px 0;border-bottom:1px solid var(--line);font-weight:400}
+/* 형태 */
+.process img{width:100%}
+.study{display:grid;grid-template-columns:minmax(0,1.38fr) minmax(0,1fr);gap:clamp(12px,1.6vw,20px);margin-top:clamp(40px,6vw,72px);align-items:end}
+.study img{width:100%}
+/* 층별 프로그램 */
+.prog{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(24px,5vw,80px);align-items:start}
+.stack{max-width:300px;justify-self:center;width:100%}
+.panel{position:sticky;top:84px}
+.stack .ax{position:relative}
+.stack .ax img{width:100%}
+.band{position:absolute;left:-4%;right:-4%;border:0;background:none;cursor:pointer;padding:0;transition:background .25s}
+.band::after{content:attr(data-label);position:absolute;right:-6px;top:50%;transform:translate(100%,-50%);font:400 12.5px Raleway,sans-serif;color:var(--soft);white-space:nowrap;padding-left:10px;border-left:1px solid var(--line)}
+.band:hover{background:rgba(176,24,156,.05)}
+.band[aria-pressed=true]{background:rgba(176,24,156,.09);box-shadow:inset 3px 0 0 var(--mag)}
+.band[aria-pressed=true]::after{color:var(--mag);border-color:var(--mag)}
+.panel .tag{font:500 12.5px Raleway,sans-serif;letter-spacing:.04em;color:var(--mag)}
+.panel h3{font-size:clamp(22px,2.2vw,28px);margin:8px 0 12px}
+.panel>p{margin:0 0 22px;font-size:13.5px;line-height:1.8;max-width:38em}
+.floors{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.floors button{min-width:52px;min-height:40px;padding:0 12px;border:1px solid var(--line);background:none;font:400 12.5px Raleway,sans-serif;color:var(--ink);cursor:pointer}
+.floors button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.plan{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start;border-top:1px solid var(--ink);padding-top:18px}
+.plan img{width:100%}
+
+.rooms{list-style:none;margin:0;padding:0}
+.rooms li{padding:8px 0;border-bottom:1px solid var(--line);font:400 13.5px Raleway,sans-serif}
+.rooms .fl{font:400 clamp(22px,2.2vw,28px)/1 Raleway,sans-serif;margin-bottom:10px}
+/* 내부·도면·모형 */
+.inter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.6vw,20px)}
+.inter img,.models img{width:100%}
+.draw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,32px);align-items:end}
+.draw img{width:100%;mix-blend-mode:multiply}
+.models{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.6vw,20px);max-width:900px;margin:0 auto}
+/* 대표 사진 높이 = 왼쪽 글 높이 */
+.hero{align-items:stretch}
+.hero .lede{margin-bottom:calc(-.5em * (1.85 - 1))}
+.hero .ph{position:relative;height:auto;min-height:0;max-height:none}
+.hero .ph img{position:absolute;inset:0}
+@media(max-width:900px){
+  .hero,.prog{grid-template-columns:minmax(0,1fr)}
+  .info{display:contents}.info>div:first-child{order:1}.hero .ph{order:2;height:auto;min-height:0;aspect-ratio:16/10}.info>div:nth-child(2){order:3}.info>.meta{order:3}.lede{order:4}
+  .concept{grid-template-columns:minmax(0,1fr)}
+  .stack{max-width:240px}
+  .panel{position:static}
+  .draw{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){.plan,.study,.inter,.models{grid-template-columns:minmax(0,1fr)}.band::after{display:none}}
+/* 공통 섹션 */
+.sec{border-top:1px solid var(--ink);padding-block:clamp(56px,8vw,112px)}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px clamp(32px,6vw,96px);align-items:end;margin-bottom:clamp(32px,5vw,56px)}
+.sec-head h2{font-size:clamp(22px,2.2vw,28px)}
+.sec-head .tag{font-family:Raleway,sans-serif;font-size:12.5px;font-weight:500;letter-spacing:.02em;margin-bottom:14px}
+.sec-head p{margin:0;font-size:13.5px;line-height:1.85;max-width:36em}
+.sec-head .wide{grid-column:1/-1}
+.sec-head .wide h2{font-size:clamp(22px,2.2vw,28px)}
+.sec-head .wide+p{grid-column:2}
+@media(max-width:900px){.sec-head .wide+p{grid-column:auto}.br{display:none}}
+
+
+.next{border-top:1px solid var(--ink);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding-block:28px 64px;font-family:Raleway,sans-serif;margin-top:clamp(56px,8vw,112px)}
+.next a{display:inline-flex;gap:14px;align-items:baseline;min-height:44px;font-size:15px;font-weight:400}
+.next a span{color:var(--soft);font-size:13.5px}
+.next a:hover{color:var(--soft)}
+footer{background:var(--ink);color:#8a8a8a}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding-block:20px;font-size:12.5px}
+
+/* ===== 표지: A3 가로 비율, 작은 글씨, 보조선 없음 ===== */
+@media(min-width:901px){
+  .hero{grid-template-columns:minmax(250px,.37fr) minmax(0,1fr);gap:0 clamp(28px,3.4vw,52px);aspect-ratio:420/297;padding-block:clamp(16px,2.4vw,32px) clamp(48px,6vw,88px);align-items:stretch}
+  .hero .info{display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding:4px 0 0}
+  .hero .info>.meta,.hero .info>div:has(>.meta){order:-1}
+  .hero .meta{display:flex;flex-wrap:wrap;gap:4px 18px;border:0;margin:0;padding:0}
+  .hero .meta li{border:0;padding:0;font-size:12.5px;line-height:1.6;color:var(--soft);font-weight:400}
+  .hero .num{font-size:14px;color:var(--soft);margin-bottom:10px}
+  .hero h1{font-size:clamp(26px,2.5vw,36px);line-height:1.1;margin:0}
+  .hero .sub{font-size:13px;margin-top:10px}
+  .hero .lede{font-size:12.5px;line-height:1.75;color:#45433f;margin:0}
+  .hero .ph,.hero .photo{position:relative;height:auto;min-height:0;max-height:none}
+}
+/* 형태 과정 · 스터디 모형 · 스케치 한 줄 */
+.form{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,.8fr);gap:clamp(20px,3vw,48px);align-items:end}
+.form img{width:100%;display:block}
+.studies div{display:flex;align-items:flex-end;gap:6%}
+.studies div img{width:auto;min-width:0;flex:1 1 0;max-height:220px;object-fit:contain;object-position:bottom}
+@media(max-width:900px){.form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.form .process{grid-column:1/-1}}
+@media(max-width:560px){.form{grid-template-columns:minmax(0,1fr)}}
+
+/* 정보 줄: 기간 | Academic Project / Team Project */
+@media(min-width:901px){.hero .meta{display:grid;grid-template-columns:max-content max-content;column-gap:18px;row-gap:4px;justify-content:start}.hero .meta li:first-child{grid-row:span 2}}
+
+/* 정보 줄 오른쪽 정렬: 아래 문단 폭에 맞춤 */
+@media(min-width:901px){.hero .meta{grid-template-columns:max-content minmax(0,1fr);width:100%}.hero .meta li:not(:first-child){text-align:right}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <a class="logo" href="../index.html">김선호</a>
+  <nav class="menu">
+    <a href="../index.html#works" aria-current="page">Works</a>
+    <a href="../index.html#about">About</a>
+    <a href="../index.html#contact">Contact</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="info">
+      <div>
+        <div class="num">III</div>
+        <h1>SHOW OFFICE</h1>
+        <div class="sub">dyson Tech Hub · A future office for the new normal</div>
+      </div>
+      <ul class="meta">
+        <li>23.03 – 23.06</li>
+        <li>Academic Project</li>
+        <li>Individual Project</li>
+      </ul>
+      <p class="lede j" lang="en">As machines take over routine work and fewer people need to be in the office, the workplace will become less a place to work and more a place that shows who a company is. Set on the way into Hongdae, this Dyson office opens its lower floors to the street, shares its middle floors with Hongik University, and stacks its studios and offices above, so the brand is experienced, taught and made in one building.</p>
+    </div>
+    <figure class="ph"><img src="../images/office/ext-night.jpg" alt="밤에 보랏빛 조명이 켜진 다이슨 오피스 외관 렌더"></figure>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head">
+      <div>
+        <h2>Concept</h2>
+      </div>
+      <p class="j" lang="en">The programme grows out of two links. Students from Hongik University and the Dyson Institute take each other's classes and build products together, and the crowds heading to Hongdae get to try Dyson products while the company studies how they use them.</p>
+    </div>
+    <div class="concept">
+      <div>
+        <h3>FUTURE OFFICE</h3>
+        <ul>
+          <li><b>01</b><strong>Technology integration</strong><span>Routine work moves to machines.</span></li>
+          <li><b>02</b><strong>Collaboration</strong><span>Staff, students and the public share space.</span></li>
+          <li><b>03</b><strong>Creative space</strong><span>Studios and labs replace rows of desks.</span></li>
+          <li><b>04</b><strong>Brand identity</strong><span>The building itself presents the company.</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>SITE · SEOGYO-DONG</h3>
+        <ul>
+          <li><b>01</b><strong>Foot traffic</strong><span>On the main route into Hongdae.</span></li>
+          <li><b>02</b><strong>Design district</strong><span>A designated special zone for design.</span></li>
+          <li><b>03</b><strong>Creative culture</strong><span>A long tradition of art and making.</span></li>
+          <li><b>04</b><strong>University area</strong><span>Next to Hongik University.</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>BUILDING</h3>
+        <table class="facts">
+          <tr><th>Site</th><td>354-1 Seogyo-dong, Mapo-gu, Seoul</td></tr>
+          <tr><th>Site area</th><td>2,325.2 m²</td></tr>
+          <tr><th>Floor area</th><td>13,531.4 m²</td></tr>
+          <tr><th>Floors</th><td>B4 – 14F · 56.6 m</td></tr>
+          <tr><th>Coverage / FAR</th><td>59% / 582%</td></tr>
+          <tr><th>Structure</th><td>Reinforced concrete</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head">
+      <div>
+        <h2>Dyson Office</h2>
+      </div>
+      <p class="j" lang="en">The massing starts from the cylinder of a Dyson device. Programmes are distributed as stacked bands, and the bands are then cut and slipped so ramps and terraces wind around the tower, showing its activity to the street.</p>
+    </div>
+    <div class="form">
+      <figure class="process"><img src="../images/office/process.webp" alt="다이슨 제품에서 시작해 매스, 층 분배, 디자인으로 이어지는 형태 과정 다이어그램"></figure>
+      <figure class="studies"><div><img src="../images/office/study-1.webp" alt="스터디 모형 1"><img src="../images/office/study-2.webp" alt="스터디 모형 2"><img src="../images/office/study-3.webp" alt="스터디 모형 3"></div><figcaption>Study models</figcaption></figure>
+      <figure class="sketch"><img src="../images/office/sketch.webp" alt="띠가 감긴 건물 스케치"><figcaption>Sketch</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head">
+      <div>
+        <h2>Plan</h2>
+      </div>
+      <p class="j" lang="en">Experience spaces sit low where the public can reach them, the shared university floors come next, and making studios link the classrooms to the offices above. Select a band to see its floors.</p>
+    </div>
+    <div class="prog">
+      <div class="stack">
+        <div class="ax" id="ax"><img src="../images/office/axo.webp" alt="층별로 분해한 건물 액소노메트릭"></div>
+      </div>
+      <div class="panel" aria-live="polite">
+        <div class="tag" id="pTag"></div>
+        <h3 id="pH"></h3>
+        <p class="j" lang="en" id="pP"></p>
+        <div class="floors" id="floors" role="group" aria-label="층 선택"></div>
+        <div class="plan">
+          <figure><img id="pImg" src="../images/office/plan-1.webp" alt=""></figure>
+          <ul class="rooms" id="rooms"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head">
+      <div>
+        <h2>Interior Perspective</h2>
+      </div>
+      <p class="j" lang="en">Products line a curving counter where visitors can try them, while above, an indoor garden brings trees and daylight into the working floors.</p>
+    </div>
+    <div class="inter">
+      <figure><img src="../images/office/int-exhibit.jpg" alt="다이슨 제품이 진열된 체험 전시 공간 렌더"><figcaption>Product experience</figcaption></figure>
+      <figure><img src="../images/office/int-garden.jpg" alt="나무와 원형 벤치가 있는 실내 정원 렌더"><figcaption>Indoor garden</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head">
+      <div>
+        <h2>Drawings</h2>
+      </div>
+    </div>
+    <div class="draw">
+      <figure><img src="../images/office/site.jpg" alt="서교동 배치도"><figcaption>Site plan</figcaption></figure>
+      <figure><img src="../images/office/elev-front.jpg" alt="정면도"><figcaption>Front elevation</figcaption></figure>
+      <figure><img src="../images/office/section.jpg" alt="단면도"><figcaption>Section</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head">
+      <div>
+        <h2>Model</h2>
+      </div>
+    </div>
+    <div class="models">
+      <figure><img src="../images/office/model-1.jpg" alt="어두운 배경의 건물 모형 정면"></figure>
+      <figure><img src="../images/office/model-2.jpg" alt="어두운 배경의 건물 모형 조감"></figure>
+    </div>
+  </section>
+
+  <nav class="next" aria-label="이전·다음 작품">
+    <a href="02.html">← <span>II</span> paUSED</a>
+    <a href="04.html"><span>IV</span> MOBILITY × ARCHITECTURE →</a>
+  </nav>
+</main>
+
+<footer><div class="wrap"><span>© 2026 김선호</span><a href="#">Top ↑</a></div></footer>
+
+<script>
+{
+  const BANDS = [
+    {k:"office", top:.03, h:.29, label:"9–14F", tag:"9–14F · OFFICE", t:"Work",
+     p:"Technology and development teams, administration and customer service occupy the top of the tower, gathered around an indoor garden.",
+     floors:{9:["Administration office","Meeting rooms"],10:["Tech & development team"],11:["Tech & development team"],12:["Administration department"],13:["Customer care","Service centre","Indoor garden"],14:["Upper office level"]}},
+    {k:"lab", top:.33, h:.17, label:"6–8F", tag:"6–8F · DESIGN LAB", t:"Make",
+     p:"Making studios and a making lab connect the university floors with the offices. Students and staff build products together and prepare entries for Dyson competitions.",
+     floors:{6:["Making studio"],7:["Making studio"],8:["Making lab"]}},
+    {k:"uni", top:.51, h:.19, label:"4–5F", tag:"4–5F · UNIVERSITY", t:"Learn",
+     p:"Shared with Hongik University. Art courses and Dyson Institute engineering lectures run side by side, so students and staff learn from each other.",
+     floors:{4:["Lecture rooms","Large lecture hall","Broadcasting room","Waiting room","Management office"],5:["Making studio","Lecture room","Management office"]}},
+    {k:"exp", top:.71, h:.23, label:"1–3F", tag:"1–3F · EXPERIENCE", t:"Experience",
+     p:"Open to the crowds heading to Hongdae. Visitors try Dyson products in the style lab and exhibitions, and Dyson observes how they use them to inform new designs.",
+     floors:{1:["Lobby & information","Dyson history","Product experience","Moving exhibition","Exhibition office","Meeting room"],2:["Dyson style lab","Observation lab","Show case","Moving exhibition"],3:["Café","Sale","Marketing team","Moving exhibition"]}}
+  ];
+  const ax = document.getElementById("ax"), floors = document.getElementById("floors"), rooms = document.getElementById("rooms"), img = document.getElementById("pImg");
+  BANDS.forEach(b => {
+    const el = document.createElement("button"); el.className = "band"; el.dataset.k = b.k; el.dataset.label = b.label;
+    el.style.top = (b.top*100) + "%"; el.style.height = (b.h*100) + "%"; el.setAttribute("aria-label", b.tag);
+    ax.appendChild(el); b.el = el;
+  });
+  const showFloor = (b, f) => {
+    floors.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x.dataset.f === String(f)));
+    img.src = "../images/office/plan-" + f + ".webp"; img.alt = f + "층 평면도"; img.classList.toggle("site", f === 1);
+    rooms.innerHTML = "";
+    const h = document.createElement("li"); h.className = "fl"; h.textContent = f + "F"; rooms.appendChild(h);
+    b.floors[f].forEach(r => { const li = document.createElement("li"); li.textContent = r; rooms.appendChild(li); });
+  };
+  const pick = k => {
+    const b = BANDS.find(x => x.k === k);
+    BANDS.forEach(x => x.el.setAttribute("aria-pressed", x === b));
+    document.getElementById("pTag").textContent = b.tag;
+    document.getElementById("pH").textContent = b.t;
+    document.getElementById("pP").textContent = b.p;
+    floors.innerHTML = "";
+    const fs = Object.keys(b.floors).map(Number).sort((a, c) => a - c);
+    fs.forEach(f => { const btn = document.createElement("button"); btn.dataset.f = f; btn.textContent = f + "F"; btn.addEventListener("click", () => showFloor(b, f)); floors.appendChild(btn); });
+    showFloor(b, fs[0]);
+  };
+  ax.addEventListener("click", e => { const b = e.target.closest(".band"); if (b) pick(b.dataset.k); });
+  pick("exp");
+}
+</script>
+</body>
+</html>

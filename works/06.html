@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PAVILION · 김선호</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=Raleway:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<style>/* typo-done */
+/* VOICE  작품 상세: 전시 도록처럼 조용하고 정확하게
+   IDEA   메인과 같은 종이 위에 사진은 크게, 도면은 종이에 직접 그린 듯 투명하게
+   PICTURE 첫 화면 오른쪽 야간 사진, 이어서 모듈 도면과 조립 사진, 사진 갤러리, 4면 도면
+   COLOUR 메인과 같은 회백색 종이, 먹색 글자, 회색 캡션
+   TYPE   Raleway(제목·캡션) + Inter Tight/Noto Sans KR(본문)
+   LAYOUT 위: 정보(왼쪽) + 큰 사진(오른쪽) / 시스템 설명 + 도면 / 사진 그리드 / 도면 2×2 / 다음 작품 */
+:root{color-scheme:light;--bg:#eeede8;--ink:#141414;--soft:#68665f;--line:#d9d7d0;--tile:#e3e1db;--yel:#d9a20b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 13.5px/1.8 "Inter Tight","Noto Sans KR",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:1280px;margin:0 auto;padding:0 max(5vw,16px)}
+h1,h2,h3{font-family:Raleway,"Inter Tight",sans-serif;font-weight:400;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+body::after{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.55;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1  0 0 0 0 .09  0 0 0 0 .08  0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+header{position:sticky;top:0;z-index:5;background:rgba(238,237,232,.86);backdrop-filter:blur(10px)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px;min-height:64px}
+.logo{font-weight:500;margin-right:auto;letter-spacing:-.01em}
+.menu{display:flex;flex-wrap:wrap;gap:4px 28px;font-size:13.5px}
+.menu a{padding:10px 0;color:var(--soft);transition:color .2s}
+.menu a:hover,.menu a[aria-current]{color:var(--ink)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--yel);outline-offset:4px}
+
+/* 첫 화면 */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:32px clamp(24px,4vw,64px);padding-block:clamp(24px,4vw,48px) clamp(56px,8vw,112px)}
+.info{display:flex;flex-direction:column;justify-content:space-between;gap:40px;padding-top:clamp(8px,5vw,80px)}
+.num{font-family:Raleway,sans-serif;font-size:clamp(22px,2.2vw,28px);font-weight:400}
+.hero h1{font-size:clamp(26px,2.5vw,36px);margin-top:6px}
+.sub{font-family:Raleway,sans-serif;color:var(--soft);font-size:13.5px;line-height:1.6;margin-top:18px;font-weight:400}
+.meta{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink);font-family:Raleway,"Inter Tight",sans-serif}
+.meta li{padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.6;font-weight:400}
+.lede{font-size:13.5px;line-height:1.85;margin:0;max-width:30em}
+/* 단락: 균등 배치, 마지막 줄 왼쪽 정렬 */
+.lede,.system .text p,.sec-head p{text-align:justify;text-align-last:left;hyphens:auto;-webkit-hyphens:auto}
+.zoom{appearance:none;border:0;padding:0;margin:0;background:none;cursor:zoom-in;display:block;width:100%;color:inherit;font:inherit;text-align:left}
+.photo img{width:100%;height:100%;object-fit:cover}
+.hero .photo{height:min(calc(100svh - 120px),880px);min-height:480px;overflow:hidden;background:var(--tile)}
+.hero .photo .zoom{height:100%}
+.hero .photo img{height:100%;object-position:50% 60%}
+
+/* 공통 섹션 */
+.sec{border-top:1px solid var(--line);padding-block:clamp(56px,8vw,112px)}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:16px clamp(24px,4vw,64px);margin-bottom:clamp(32px,5vw,56px);align-items:baseline}
+.sec-head h2{font-size:clamp(22px,2.2vw,28px)}
+.sec-head p{margin:0;color:var(--soft);font-size:13.5px;max-width:40em}
+figure{margin:0}
+figcaption{font-family:Raleway,sans-serif;font-size:12.5px;font-weight:400;color:var(--soft);text-align:right;padding-top:10px}
+.dw img{width:100%;height:auto}
+.dw .zoom{padding:clamp(8px,2vw,24px)}
+
+/* 시스템 */
+.system{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,2.4fr);gap:40px clamp(28px,4vw,64px);align-items:start}
+.system .text p{margin:0 0 20px;font-size:13.5px;line-height:1.85;max-width:32em}
+.system .text p:last-child{margin-bottom:0}
+.sys-right{display:flex;flex-direction:column}
+.system figcaption{line-height:1.2;padding-top:14px;margin-bottom:-.1em}
+.system .text p b{font-weight:500}
+.sys-lead{margin:0 0 clamp(24px,4vw,48px);color:var(--soft);font-size:13.5px;line-height:1.85;padding-top:2px}
+.sys-figs{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(36px,5vw,64px)}
+.sys-figs .zoom{padding:0}
+.sys-figs .dw:first-child img{max-height:400px;width:auto;max-width:100%;margin-inline:auto}
+.sys-figs .dw:last-child img{max-height:480px;width:auto;max-width:100%;margin-inline:auto}
+.system .text{position:sticky;top:88px;align-self:start}
+.bundle{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr) minmax(0,.75fr) minmax(0,.75fr);gap:clamp(16px,2.4vw,32px);align-items:end;margin-top:clamp(40px,6vw,80px)}
+.bundle .photo .zoom{aspect-ratio:3/4;overflow:hidden}
+
+/* 사진 그리드 */
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto;gap:clamp(12px,1.6vw,20px)}
+.gallery .photo .zoom{height:100%;overflow:hidden}
+.g-big{grid-column:1/3;grid-row:1/3}
+.g-big .zoom{aspect-ratio:3/4}
+.g-s1 .zoom,.g-s2 .zoom{aspect-ratio:3/4}
+.photo .zoom img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.photo .zoom:hover img{transform:scale(1.025)}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(12px,1.6vw,20px);margin-top:clamp(12px,1.6vw,20px);align-items:center}
+.pair .photo .zoom{aspect-ratio:3/4;overflow:hidden}
+
+/* 도면 2×2 */
+.ortho{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,5vw,72px) clamp(24px,4vw,64px);align-items:end}
+
+/* 다음 작품 */
+.next{border-top:1px solid var(--ink);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding-block:28px 64px;font-family:Raleway,sans-serif}
+.next a{display:inline-flex;gap:14px;align-items:baseline;min-height:44px;font-size:15px;font-weight:400}
+.next a span{color:var(--soft);font-size:13.5px}
+.next a:hover{color:var(--soft)}
+footer{background:var(--ink);color:#8a8a8a}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding-block:20px;font-size:12.5px}
+
+/* 확대 보기 */
+.lb{position:fixed;inset:0;z-index:60;background:rgba(20,20,18,.94);display:none;align-items:center;justify-content:center;padding:56px 16px 64px}
+.lb.on{display:flex}
+.lb img{max-width:100%;max-height:100%;object-fit:contain;background:var(--bg)}
+.lb img.ph{background:none}
+.lb .cap{position:absolute;left:0;right:0;bottom:18px;text-align:center;color:#cfcfcf;font:400 12.5px Raleway,sans-serif}
+.lb button{position:absolute;background:none;border:0;color:#eee;font:300 clamp(22px,2.2vw,28px)/1 "Inter Tight",sans-serif;width:52px;height:52px;cursor:pointer}
+.lb .x{top:8px;right:8px}
+.lb .pv{left:6px;top:50%;transform:translateY(-50%)}
+.lb .nx{right:6px;top:50%;transform:translateY(-50%)}
+
+/* 대표 사진 높이 = 왼쪽 글 높이 */
+.hero{align-items:stretch}
+.hero .lede{margin-bottom:calc(-.5em * (1.85 - 1))}
+.hero .photo{position:relative;height:auto;min-height:0;max-height:none}
+.hero .photo .zoom{position:absolute;inset:0;height:100%}
+@media(max-width:900px){
+  .system .text{position:static}
+  .hero,.sec-head,.system{grid-template-columns:minmax(0,1fr)}
+  .info{display:contents}
+  .info>div:first-child{order:1}
+  .hero .photo{order:2}
+  .info>div:nth-child(2){order:3}
+  .lede{order:4}
+  .hero .photo{height:auto;min-height:0;aspect-ratio:4/5}
+  .bundle{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+  .sys-figs,.ortho,.pair{grid-template-columns:minmax(0,1fr)}
+  .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g-big{grid-column:1/3;grid-row:auto}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.photo .zoom img{transition:none}}
+/* ===== 표지: A3 가로 비율, 작은 글씨, 보조선 없음 ===== */
+@media(min-width:901px){
+  .hero{grid-template-columns:minmax(250px,.37fr) minmax(0,1fr);gap:0 clamp(28px,3.4vw,52px);aspect-ratio:420/297;padding-block:clamp(16px,2.4vw,32px) clamp(48px,6vw,88px);align-items:stretch}
+  .hero .info{display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding:4px 0 0}
+  .hero .info>.meta,.hero .info>div:has(>.meta){order:-1}
+  .hero .meta{display:flex;flex-wrap:wrap;gap:4px 18px;border:0;margin:0;padding:0}
+  .hero .meta li{border:0;padding:0;font-size:12.5px;line-height:1.6;color:var(--soft);font-weight:400}
+  .hero .num{font-size:14px;color:var(--soft);margin-bottom:10px}
+  .hero h1{font-size:clamp(26px,2.5vw,36px);line-height:1.1;margin:0}
+  .hero .sub{font-size:13px;margin-top:10px}
+  .hero .lede{font-size:12.5px;line-height:1.75;color:#45433f;margin:0}
+  .hero .ph,.hero .photo{position:relative;height:auto;min-height:0;max-height:none}
+}
+
+/* 정보 줄: 기간 | Academic Project / Team Project */
+@media(min-width:901px){.hero .meta{display:grid;grid-template-columns:max-content max-content;column-gap:18px;row-gap:4px;justify-content:start}.hero .meta li:first-child{grid-row:span 2}}
+
+/* 정보 줄 오른쪽 정렬: 아래 문단 폭에 맞춤 */
+@media(min-width:901px){.hero .meta{grid-template-columns:max-content minmax(0,1fr);width:100%}.hero .meta li:not(:first-child){text-align:right}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <a class="logo" href="../index.html">김선호</a>
+  <nav class="menu">
+    <a href="../index.html#works" aria-current="page">Works</a>
+    <a href="../index.html#about">About</a>
+    <a href="../index.html#contact">Contact</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="info">
+      <div>
+        <div class="num">VI</div>
+        <h1>PAVILION</h1>
+        <div class="sub">Everywhere a 3×3<br>Modular pavilion interlocking</div>
+      </div>
+      <div>
+        <ul class="meta">
+          <li>19.09 – 19.12</li>
+          <li>Academic Project</li>
+          <li>Studio Project</li>
+        </ul>
+      </div>
+      <p class="lede" lang="en">PAVILION explores how architecture can take shape for a moment and come apart again. Its interlocking parts make assembly and disassembly simple, allowing the pavilion to take on new forms as its setting changes.</p>
+    </div>
+    <figure class="photo"><button class="zoom" data-cap="Night view"><img src="../images/pavilion/p-night.jpg" alt="밤에 조명 아래 서 있는 흰색 모듈 파빌리온"></button></figure>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><h2>System</h2></div>
+    <div class="system">
+      <div class="text" lang="en">
+        <p>The pavilion is assembled from complementary <b>male and female modules</b>. Each projecting tab fits into a corresponding slot, so the larger structure grows through a series of repeated connections. The same joints can be disengaged during disassembly, allowing the modules to be separated and reused.</p>
+        <p>At each joint, a pair of small <b>locking inserts</b> engages from above and below. These inserts hold the connected panels in place after assembly.</p>
+        <p>Each panel is built from <b>two layers of corrugated sheet</b>. A single sheet is stiffer along its flutes, so the two layers are placed with their flutes running in perpendicular directions. This arrangement gives the finished panel stiffness in both directions.</p>
+      </div>
+      <div class="sys-right">
+      <p class="sys-lead">Male and female modules, locking inserts and double-layered panels.</p>
+      <div class="sys-figs">
+        <figure class="dw"><button class="zoom" data-cap="Locking system detail"><img src="../images/pavilion/d-lock.png" alt="잠금 장치 상세 도면"></button><figcaption>Locking system detail</figcaption></figure>
+        <figure class="dw"><button class="zoom" data-cap="Module types"><img src="../images/pavilion/d-modules-h.png" alt="모듈 11종 도면"></button><figcaption>Module types</figcaption></figure>
+      </div>
+      </div>
+    </div>
+    <div class="bundle">
+      <figure class="dw"><button class="zoom" data-cap="Bundle module · Isometric"><img src="../images/pavilion/d-bundle-iso.png" alt="번들 모듈 등각투상도"></button><figcaption>Bundle module · Isometric</figcaption></figure>
+      <figure class="dw"><button class="zoom" data-cap="Bundle module · Elevation"><img src="../images/pavilion/d-bundle-elev.png" alt="번들 모듈 입면도"></button><figcaption>Bundle module · Elevation</figcaption></figure>
+      <figure class="photo"><button class="zoom" data-cap="Joint · Locking inserts"><img src="../images/pavilion/p-joint.jpg" alt="잠금 인서트와 볼트가 보이는 접합부 사진"></button><figcaption>Joint</figcaption></figure>
+      <figure class="photo"><button class="zoom" data-cap="Bundle module · Assembled"><img src="../images/pavilion/p-detail.jpg" alt="조립된 번들 모듈 근접 사진"></button><figcaption>Assembled bundle</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><h2>Photograph</h2></div>
+    <div class="gallery">
+      <figure class="photo g-big"><button class="zoom" data-cap="Front view"><img src="../images/pavilion/p-autumn.jpg" alt="단풍나무 앞에 선 파빌리온 정면"></button></figure>
+      <figure class="photo g-s1"><button class="zoom" data-cap="Upper modules"><img src="../images/pavilion/p-sky.jpg" alt="하늘을 배경으로 한 상부 모듈"></button></figure>
+      <figure class="photo g-s2"><button class="zoom" data-cap="Looking up from inside"><img src="../images/pavilion/p-up.jpg" alt="파빌리온 안에서 올려다본 하늘"></button></figure>
+    </div>
+    <div class="pair">
+      <figure class="photo"><button class="zoom" data-cap="Side view"><img src="../images/pavilion/p-building.jpg" alt="건물 앞에 선 파빌리온 측면"></button></figure>
+      <figure class="dw"><button class="zoom" data-cap="Isometric"><img src="../images/pavilion/d-isometric.png" alt="파빌리온 전체 등각투상도"></button><figcaption>Isometric</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><h2>Drawings</h2></div>
+    <div class="ortho">
+      <figure class="dw"><button class="zoom" data-cap="Front view"><img src="../images/pavilion/d-front.png" alt="정면도"></button><figcaption>Front view</figcaption></figure>
+      <figure class="dw"><button class="zoom" data-cap="Elevation"><img src="../images/pavilion/d-side.png" alt="측면도"></button><figcaption>Elevation</figcaption></figure>
+      <figure class="dw"><button class="zoom" data-cap="Top view"><img src="../images/pavilion/d-top.png" alt="평면도"></button><figcaption>Top view</figcaption></figure>
+      <figure class="dw"><button class="zoom" data-cap="Base view"><img src="../images/pavilion/d-base.png" alt="기초 평면도"></button><figcaption>Base view</figcaption></figure>
+    </div>
+  </section>
+
+  <nav class="next" aria-label="이전·다음 작품">
+    <a href="05.html">← <span>V</span> IMMERSED IN NATURE</a>
+    <a href="01.html"><span>I</span> RAILATION →</a>
+  </nav>
+</main>
+
+<footer><div class="wrap"><span>© 2026 김선호</span><a href="#">Top ↑</a></div></footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="이미지 확대">
+  <img id="lbImg" alt="">
+  <div class="cap" id="lbCap"></div>
+  <button class="x" id="lbX" aria-label="닫기">×</button>
+  <button class="pv" id="lbP" aria-label="이전">‹</button>
+  <button class="nx" id="lbN" aria-label="다음">›</button>
+</div>
+
+<script>
+{
+  /* 번들 입면도 하단을 왼쪽 등각도의 막대 하단(이미지 높이의 838/984 지점)에 맞추기 */
+  const iso = document.querySelector('img[src$="d-bundle-iso.png"]'), elev = document.querySelector('img[src$="d-bundle-elev.png"]');
+  const fitBundle = () => {
+    elev.style.marginBottom = "0px";
+    const ih = iso.getBoundingClientRect().height, eh = elev.getBoundingClientRect().height;
+    if (!ih || !eh) return;
+    const up = ih * (984 - 838) / 984 - eh * (681 - 651) / 681;
+    elev.style.marginBottom = Math.max(0, up) + "px";
+  };
+  const bundleRo = new ResizeObserver(fitBundle); bundleRo.observe(iso);
+  iso.addEventListener("load", fitBundle); elev.addEventListener("load", fitBundle);
+}
+{
+  const items = [...document.querySelectorAll(".zoom")];
+  const lb = document.getElementById("lb"), im = document.getElementById("lbImg"), cap = document.getElementById("lbCap");
+  let cur = 0, last = null;
+  const show = i => {
+    cur = (i + items.length) % items.length;
+    const src = items[cur].querySelector("img");
+    im.src = src.src; im.alt = src.alt;
+    im.className = src.src.endsWith(".jpg") ? "ph" : "";
+    cap.textContent = items[cur].dataset.cap || "";
+  };
+  const open = i => { last = items[i]; show(i); lb.classList.add("on"); document.body.style.overflow = "hidden"; document.getElementById("lbX").focus(); };
+  const close = () => { lb.classList.remove("on"); document.body.style.overflow = ""; if (last) last.focus(); };
+  items.forEach((b, i) => b.addEventListener("click", () => open(i)));
+  document.getElementById("lbX").addEventListener("click", close);
+  document.getElementById("lbP").addEventListener("click", () => show(cur - 1));
+  document.getElementById("lbN").addEventListener("click", () => show(cur + 1));
+  lb.addEventListener("click", e => { if (e.target === lb) close(); });
+  document.addEventListener("keydown", e => {
+    if (!lb.classList.contains("on")) return;
+    if (e.key === "Escape") close();
+    if (e.key === "ArrowLeft") show(cur - 1);
+    if (e.key === "ArrowRight") show(cur + 1);
+  });
+}
+</script>
+</body>
+</html>

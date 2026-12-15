@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAILATION · 김선호</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=Raleway:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<style>/* typo-done */
+/* RAILATION · 졸업설계
+   LAYOUT 표지(항공 합성) / Site Analysis / Site Context / Plan / Section / Unit / Detail / Render */
+:root{color-scheme:light;--bg:#eeede8;--ink:#141414;--soft:#68665f;--line:#d9d7d0;--tile:#e3e1db;--acc:#b5543a;--yel:#d9a20b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 13.5px/1.8 "Inter Tight","Noto Sans KR",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:1280px;margin:0 auto;padding:0 max(5vw,16px)}
+h1,h2,h3{font-family:Raleway,"Inter Tight",sans-serif;font-weight:400;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+body::after{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.55;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1  0 0 0 0 .09  0 0 0 0 .08  0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+header{position:sticky;top:0;z-index:5;background:rgba(238,237,232,.86);backdrop-filter:blur(10px)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px;min-height:64px}
+.logo{font-weight:500;margin-right:auto;letter-spacing:-.01em}
+.menu{display:flex;flex-wrap:wrap;gap:4px 28px;font-size:13.5px}
+.menu a{padding:10px 0;color:var(--soft);transition:color .2s}
+.menu a:hover,.menu a[aria-current]{color:var(--ink)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--yel);outline-offset:4px}
+p.j{text-align:justify;text-align-last:left;hyphens:auto;-webkit-hyphens:auto}
+figure{margin:0}
+figcaption{font-family:Raleway,sans-serif;font-size:12.5px;font-weight:400;color:var(--soft);text-align:right;padding-top:10px}
+
+/* 첫 화면 */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:32px clamp(24px,4vw,64px);padding-block:clamp(24px,4vw,48px) clamp(56px,8vw,112px)}
+.info{display:flex;flex-direction:column;justify-content:space-between;gap:40px;padding-top:clamp(8px,5vw,72px)}
+.num{font-family:Raleway,sans-serif;font-size:clamp(22px,2.2vw,28px)}
+.hero h1{font-size:clamp(26px,2.5vw,36px);margin-top:6px}
+.sub{font-family:Raleway,sans-serif;color:var(--soft);font-size:13.5px;line-height:1.6;margin-top:18px}
+.meta{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink);font-family:Raleway,"Inter Tight",sans-serif}
+.meta li{padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.6;font-weight:400}
+.lede{font-size:13.5px;line-height:1.85;margin:0}
+.hero .ph{height:min(calc(100svh - 120px),760px);min-height:420px;overflow:hidden;background:#222}
+.hero .ph img{width:100%;height:100%;object-fit:cover;object-position:40% 50%}
+/* 공통 섹션 */
+.sec{border-top:1px solid var(--ink);padding-block:clamp(56px,8vw,112px)}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px clamp(32px,6vw,96px);align-items:end;margin-bottom:clamp(32px,5vw,56px)}
+.sec-head h2{font-size:clamp(22px,2.2vw,28px)}
+.sec-head .tag{font-family:Raleway,sans-serif;font-size:12.5px;font-weight:500;letter-spacing:.02em;margin-bottom:14px}
+.sec-head p{margin:0;font-size:13.5px;line-height:1.85;max-width:36em}
+.sec-head .wide{grid-column:1/-1}
+.sec-head .wide h2{font-size:clamp(22px,2.2vw,28px)}
+.sec-head .wide+p{grid-column:2}
+@media(max-width:900px){.sec-head .wide+p{grid-column:auto}.br{display:none}}
+
+
+.next{border-top:1px solid var(--ink);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding-block:28px 64px;font-family:Raleway,sans-serif;margin-top:clamp(56px,8vw,112px)}
+.next a{display:inline-flex;gap:14px;align-items:baseline;min-height:44px;font-size:15px;font-weight:400}
+.next a span{color:var(--soft);font-size:13.5px}
+.next a:hover{color:var(--soft)}
+footer{background:var(--ink);color:#8a8a8a}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding-block:20px;font-size:12.5px}
+
+/* ===== 표지: A3 가로 비율, 작은 글씨, 보조선 없음 ===== */
+@media(min-width:901px){
+  .hero{grid-template-columns:minmax(250px,.37fr) minmax(0,1fr);gap:0 clamp(28px,3.4vw,52px);aspect-ratio:420/297;padding-block:clamp(16px,2.4vw,32px) clamp(48px,6vw,88px);align-items:stretch}
+  .hero .info{display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding:4px 0 0}
+  .hero .info>.meta,.hero .info>div:has(>.meta){order:-1}
+  .hero .meta{display:flex;flex-wrap:wrap;gap:4px 18px;border:0;margin:0;padding:0}
+  .hero .meta li{border:0;padding:0;font-size:12.5px;line-height:1.6;color:var(--soft);font-weight:400}
+  .hero .num{font-size:14px;color:var(--soft);margin-bottom:10px}
+  .hero h1{font-size:clamp(26px,2.5vw,36px);line-height:1.1;margin:0}
+  .hero .sub{font-size:13px;margin-top:10px}
+  .hero .lede{font-size:12.5px;line-height:1.75;color:#45433f;margin:0}
+  .hero .ph,.hero .photo{position:relative;height:auto;min-height:0;max-height:none}
+}
+/* 정보 줄: 기간 | Academic Project / Team Project */
+@media(min-width:901px){.hero .meta{display:grid;grid-template-columns:max-content max-content;column-gap:18px;row-gap:4px;justify-content:start}.hero .meta li:first-child{grid-row:span 2}}
+
+/* 정보 줄 오른쪽 정렬: 아래 문단 폭에 맞춤 */
+@media(min-width:901px){.hero .meta{grid-template-columns:max-content minmax(0,1fr);width:100%}.hero .meta li:not(:first-child){text-align:right}}
+/* 페이지 고유 */
+.hero .ph img{object-position:42% 62%}
+.zoom{appearance:none;border:0;padding:0;margin:0;background:none;cursor:zoom-in;display:block;width:100%;color:inherit;font:inherit;text-align:left}
+.zoom img{width:100%}
+.dw img{mix-blend-mode:multiply}
+.lb{position:fixed;inset:0;z-index:60;background:rgba(20,20,18,.94);display:none;align-items:center;justify-content:center;padding:56px 16px 64px}
+.lb.on{display:flex}
+.lb img{max-width:100%;max-height:100%;object-fit:contain;background:#fff}
+.lb img.ph{background:none}
+.lb .cap{position:absolute;left:0;right:0;bottom:18px;text-align:center;color:#cfcfcf;font:400 12.5px Raleway,sans-serif}
+.lb button{position:absolute;background:none;border:0;color:#eee;font:300 clamp(22px,2.2vw,28px)/1 "Inter Tight",sans-serif;width:52px;height:52px;cursor:pointer}
+.lb .x{top:8px;right:8px}.lb .pv{left:6px;top:50%;transform:translateY(-50%)}.lb .nx{right:6px;top:50%;transform:translateY(-50%)}
+/* Site Analysis */
+.analysis{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3.2fr);gap:clamp(20px,3vw,48px);align-items:stretch}
+.analysis figure{display:flex;flex-direction:column}.analysis figure>.zoom{margin:auto 0}
+/* 탭 */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px}
+.tabs button{min-height:40px;padding:0 16px;border:1px solid var(--line);background:none;font:400 12.5px Raleway,sans-serif;color:var(--ink);cursor:pointer;letter-spacing:.02em}
+.tabs button:hover{border-color:var(--ink)}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+[role=tabpanel][hidden]{display:none}
+.legend{list-style:none;margin:20px 0 0;padding:14px 0 0;border-top:1px solid var(--ink);display:flex;flex-wrap:wrap;gap:8px 32px;font:400 12.5px Raleway,sans-serif}
+.legend b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:11px;font-weight:500;margin-right:8px}
+.legend b.o{background:none;color:var(--ink);border:1px solid var(--ink)}
+.dark{background:#111}
+.prog{margin:0 0 clamp(36px,5vw,64px)}
+.pw{position:relative}.pw img{width:100%;display:block}
+.pw .pl{position:absolute;inset:0;opacity:0;transition:opacity .2s;pointer-events:none}
+.pw .pl.on{opacity:1}
+.plg{border-top:0!important;margin-top:14px!important;padding-top:0!important}
+.plg li{cursor:pointer;transition:opacity .2s}.plg.dim li:not(.on){opacity:.35}
+.legend i{display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-2px}
+/* Section */
+.lsec{display:grid;gap:clamp(28px,4vw,48px);margin-top:clamp(48px,7vw,88px)}
+/* Unit */
+.unit{display:grid;grid-template-columns:minmax(0,.16fr) minmax(0,.84fr) minmax(0,2.2fr);gap:clamp(20px,3vw,44px);align-items:start}
+.unit .key img{width:100%;max-width:90px}
+.unit h3{font-size:clamp(22px,2.2vw,28px);margin-bottom:6px}
+.unit .size{font:400 12.5px Raleway,sans-serif;color:var(--soft);margin-bottom:18px}
+.unit p{margin:0 0 14px;font-size:13.5px;line-height:1.8}
+.spec{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px}
+.spec th{text-align:left;font:400 12.5px Raleway,sans-serif;color:var(--soft);padding:8px 12px 8px 0;border-top:1px solid var(--line);vertical-align:top;width:5.5em}
+.spec td{padding:8px 0;border-top:1px solid var(--line);line-height:1.6}
+.u-draw{display:grid;gap:clamp(20px,3vw,40px);margin-top:clamp(40px,6vw,72px);align-items:end}
+.u-draw.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.u-draw.c3{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr)}
+.u-draw.w{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
+.u-ren{margin-top:clamp(20px,3vw,40px)}
+/* Detail */
+.detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px clamp(32px,6vw,96px)}
+.detail figure{grid-column:2;max-width:300px;width:100%}
+/* Render */
+.renders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.6vw,20px)}
+.renders .big{grid-column:1/-1}
+.renders.r3{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(12px,1.6vw,20px)}
+.models .zoom img{background:#1a1a1a}
+@media(max-width:900px){
+  .analysis,.unit,.detail,.u-draw.c2,.u-draw.c3,.u-draw.w{grid-template-columns:minmax(0,1fr)}
+  .unit .key{display:none}
+  .renders,.renders.r3{grid-template-columns:minmax(0,1fr)}
+}
+
+.utext{max-width:none;margin-bottom:clamp(24px,3vw,40px)}
+.utext>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(24px,4vw,64px)}
+.utext h3,.utext .size{grid-column:1/-1}
+.utext .spec{grid-column:2;grid-row:3/span 3;margin-top:0}
+.sheet{position:relative;width:100%}
+.sheet>*{position:absolute}
+.sheet img{width:100%;display:block}
+.sheet .sd img{mix-blend-mode:multiply}
+@media(max-width:900px){.utext>div{grid-template-columns:minmax(0,1fr)}.utext .spec{grid-column:1;grid-row:auto}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <a class="logo" href="../index.html">김선호</a>
+  <nav class="menu">
+    <a href="../index.html#works" aria-current="page">Works</a>
+    <a href="../index.html#about">About</a>
+    <a href="../index.html#contact">Contact</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="info">
+      <div>
+        <div class="num">I</div>
+        <h1>RAILATION</h1>
+        <div class="sub">Abandoned railway on an embankment<br>An urban hill with a research-industry complex</div>
+      </div>
+      <ul class="meta">
+        <li>26.03 – 26.12</li>
+        <li>Graduation Project</li>
+        <li>Individual Project</li>
+      </ul>
+      <p class="lede j" lang="en">In Sinchon, Seoul, a railway that has long disrupted the flow of the city now awaits its descent underground. What will remain is an embankment layered with time, where spontaneous vegetation has taken root like a hill. The design embraces this slope and greenery, preserving it as an urban hill, while inscribing a research complex for future technologies in the depth that meets the roadway below. The structure follows the linear rhythm once traced by trains, yet now interweaves technology and nature, people and architecture into new relations and flows.</p>
+    </div>
+    <figure class="ph"><img src="../images/railation/cover.jpg" alt="신촌 철도 둔덕 위에 놓인 연구 단지를 합성한 항공 사진"></figure>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head">
+      <div><h2>Site Analysis</h2></div>
+      <p class="j" lang="en">What remains when the line is gone? The railway that once cut through Sinchon is about to sink underground. Erased from the surface, it leaves a long void in the city: an embankment, a slope, a strip of wild green between Severance Hospital, the Ewha front gate, the old Sinchon Station and the Gyeongui Line Forest Park.</p>
+    </div>
+    <div class="analysis">
+      <figure><button class="zoom" data-cap="The void left by the line"><img src="../images/railation/void.jpg" alt="철로 자리를 흰 띠로 비운 신촌 일대 흑백 항공 사진"></button><figcaption>The void left by the line</figcaption></figure>
+      <figure class="dw"><button class="zoom" data-cap="Site mapping"><img src="../images/railation/analysis.webp" alt="세브란스, 이화여대 정문, 신촌역, 경의선 숲길을 잇는 철로 주변 분석 콜라주"></button><figcaption>Site mapping</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head">
+      <div><h2>Site Context</h2></div>
+      <p class="j" lang="en">Ewha Campus Complex cuts a valley into the hillside and opens the campus to the city. RAILATION takes this valley as the start of an axis. From the ECC the axis runs down past the front gate, crosses the street and continues onto the Gyeongui Line, where the at-grade rail now divides the campus from the town. Along the track the axis becomes a long public ground with sunken decks, bridges and small buildings, so the campus extends into the city instead of stopping at its gate.</p>
+    </div>
+    <figure class="dw"><button class="zoom" data-cap="Site context plan · Section from the track to the ECC"><img src="../images/railation/context.webp" alt="ECC에서 철로까지 이어지는 축을 보여주는 주변 배치도와 지형 단면"></button></figure>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head">
+      <div><h2>Plan</h2></div>
+    </div>
+    <div class="tabs" role="tablist" aria-label="평면">
+      <button role="tab" aria-selected="true" aria-controls="pl-1" id="pt-1">Site Plan</button>
+      <button role="tab" aria-selected="false" aria-controls="pl-2" id="pt-2">Sunken Level</button>
+    </div>
+    <div role="tabpanel" id="pl-1" aria-labelledby="pt-1">
+      <figure class="dw"><button class="zoom" data-cap="Site plan"><img src="../images/railation/siteplan.webp" alt="둔덕 녹지 사이 철로 자리에 연구실, 오피스, 커뮤니티, 다목적실이 놓인 배치도"></button></figure>
+      <ul class="legend">
+        <li><b>1</b>Research Lab</li><li><b>2</b>Office</li><li><b>3</b>Community</li><li><b>4</b>Flexible Space</li><li><b>5</b>Lounge</li><li><b>6</b>Core</li>
+      </ul>
+    </div>
+    <div role="tabpanel" id="pl-2" aria-labelledby="pt-2" hidden>
+      <figure class="dark"><button class="zoom" data-cap="Sunken level plan"><img src="../images/railation/sunken.webp" alt="검은 지반 속 길게 파인 지하 레벨 평면"></button></figure>
+      <ul class="legend">
+        <li><b>1</b>Performance Space</li><li><b>2</b>Exhibition Space</li><li><b class="o">A</b>To Yonsei</li><li><b class="o">B</b>To ECC</li><li><b class="o">C</b>To Sinchon</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head">
+      <div><h2>Section</h2></div>
+    </div>
+    <div class="tabs" role="tablist" aria-label="횡단면">
+      <button role="tab" aria-selected="true" aria-controls="sc-a" id="st-a">X-Sec A-A’</button>
+      <button role="tab" aria-selected="false" aria-controls="sc-b" id="st-b">X-Sec B-B’</button>
+      <button role="tab" aria-selected="false" aria-controls="sc-c" id="st-c">X-Sec C-C’</button>
+    </div>
+    <div role="tabpanel" id="sc-a" aria-labelledby="st-a"><figure class="dw"><button class="zoom" data-cap="X-Sec A-A’"><img src="../images/railation/sec-a.webp" alt="연구실을 지나는 횡단면 A-A’"></button></figure></div>
+    <div role="tabpanel" id="sc-b" aria-labelledby="st-b" hidden><figure class="dw"><button class="zoom" data-cap="X-Sec B-B’"><img src="../images/railation/sec-b.webp" alt="공연장 아치와 오피스를 지나는 횡단면 B-B’"></button></figure></div>
+    <div role="tabpanel" id="sc-c" aria-labelledby="st-c" hidden><figure class="dw"><button class="zoom" data-cap="X-Sec C-C’"><img src="../images/railation/sec-c.webp" alt="오피스 코어와 커뮤니티를 지나는 횡단면 C-C’"></button></figure></div>
+    <div class="lsec">
+      <figure class="dw"><button class="zoom" data-cap="L-Sec A-A’"><img src="../images/railation/lsec-a.webp" alt="길이 방향 단면 A-A’"></button><figcaption>L-Sec A-A’</figcaption></figure>
+      <figure class="dw"><button class="zoom" data-cap="L-Sec B-B’"><img src="../images/railation/lsec-b.webp" alt="길이 방향 단면 B-B’"></button><figcaption>L-Sec B-B’</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head">
+      <div><h2>Unit</h2></div>
+      <p class="j" lang="en">Four kinds of small buildings repeat along the line. Each is a simple box with one clear idea, so research, work, gathering and events can be seen from the bridge as people pass.</p>
+    </div>
+    <figure class="prog" id="prog">
+      <div class="pw"><img src="../images/railation/program.webp" alt="선로를 따라 놓인 연구실, 오피스, 커뮤니티, 다목적실 배치 다이어그램. 칸에 마우스를 올리면 그 유닛이 색으로 표시됨">
+        <img class="pl" data-u="1" src="../images/railation/program-lab.webp" alt=""><img class="pl" data-u="2" src="../images/railation/program-office.webp" alt=""><img class="pl" data-u="3" src="../images/railation/program-comm.webp" alt=""><img class="pl" data-u="4" src="../images/railation/program-flex.webp" alt=""></div>
+      <ul class="legend plg"><li data-u="1"><i style="background:#b9614a"></i>Research Lab</li><li data-u="2"><i style="background:#62819a"></i>Office</li><li data-u="3"><i style="background:#7a926e"></i>Community</li><li data-u="4"><i style="background:#7a5f7b"></i>Flexible Space</li></ul></figure>
+    <div class="tabs" role="tablist" aria-label="유닛">
+      <button role="tab" aria-selected="true" aria-controls="u-lab" id="ut-lab">Research Lab</button>
+      <button role="tab" aria-selected="false" aria-controls="u-office" id="ut-office">Office</button>
+      <button role="tab" aria-selected="false" aria-controls="u-comm" id="ut-comm">Community</button>
+      <button role="tab" aria-selected="false" aria-controls="u-flex" id="ut-flex">Flexible Space</button>
+    </div>
+
+    <div role="tabpanel" id="u-lab" aria-labelledby="ut-lab">
+      <div class="utext"><div>
+          <h3>Research Lab</h3>
+          <div class="size">6 × 8 m · h 9.24 m</div>
+          <p class="j" lang="en">A compact glass box raised on pilotis beside the bridge. Inside, a single full-height void of about 8 m holds a robotic arm, with no intermediate floors. Research that usually happens behind closed doors is put on display for everyone crossing the bridge.</p>
+          <p class="j" lang="en">Visitors enter at bridge level onto a small landing that looks down into the void, and a single straight stair leads down to the lab floor.</p>
+          <table class="spec"><tr><th>Structure</th><td>Exposed RC frame, corner columns 287 × 287, edge beams 300 × 500</td></tr><tr><th>Facade</th><td>Aluminium curtain wall in warm bronze, low-E glazing, top-hung vents</td></tr></table>
+        </div></div>
+      <div class="sheet" style="aspect-ratio:3370/2247">
+        <button class="zoom sa" style="left:0.000%;top:0.890%;width:27.596%" data-cap="Research Lab"><img src="../images/railation/u-lab-a.jpg" alt="Research Lab 렌더"></button>
+        <img class="sk" style="left:40.208%;top:0.668%;width:8.160%" src="../images/railation/key-lab.webp" alt="배치 속 Research Lab 위치">
+        <button class="zoom sb" style="left:51.929%;top:0.890%;width:47.033%" data-cap="Research Lab · Bridge level"><img src="../images/railation/u-lab-b.jpg" alt="Research Lab Bridge level"></button>
+        <button class="zoom sd" style="left:0.000%;top:42.279%;width:100.000%" data-cap="Research Lab · Drawings"><img src="../images/railation/u-lab-d.webp" alt="Research Lab 입면, 단면, 평면 도면"></button>
+      </div>
+    </div>
+
+    <div role="tabpanel" id="u-office" aria-labelledby="ut-office" hidden>
+      <div class="utext"><div>
+          <h3>Office</h3>
+          <div class="size">30 × 8 m · 5 floors</div>
+          <p class="j" lang="en">A long, narrow office bar for young startup teams. Each floor is split into six small rooms with a shared corridor along the back, and a brick-clad core at one end holds the stair and lift. Companies just starting out get an affordable address of their own, right on the route of everyday campus life.</p>
+          <p class="j" lang="en">The ground floor opens onto the sunken court and the fifth floor opens directly onto the bridge, so passers-by walk along the back of the offices and chance meetings between teams can happen on the way.</p>
+          <table class="spec"><tr><th>Structure</th><td>RC frame, columns 500 × 500 at 8.25 m bays, floor-to-floor 3,000; core in brick cavity wall</td></tr><tr><th>Facade</th><td>Aluminium windows in warm bronze set between exposed slabs</td></tr></table>
+        </div></div>
+      <div class="sheet" style="aspect-ratio:3370/2247">
+        <button class="zoom sa" style="left:0.000%;top:0.890%;width:27.596%" data-cap="Office"><img src="../images/railation/u-office-a.jpg" alt="Office 렌더"></button>
+        <img class="sk" style="left:40.208%;top:0.668%;width:8.160%" src="../images/railation/key-office.webp" alt="배치 속 Office 위치">
+        <button class="zoom sb" style="left:51.929%;top:0.890%;width:47.033%" data-cap="Office · Sunken court"><img src="../images/railation/u-office-b.jpg" alt="Office Sunken court"></button>
+        <button class="zoom sd" style="left:0.000%;top:42.279%;width:100.000%" data-cap="Office · Drawings"><img src="../images/railation/u-office-d.webp" alt="Office 입면, 단면, 평면 도면"></button>
+      </div>
+    </div>
+
+    <div role="tabpanel" id="u-comm" aria-labelledby="ut-comm" hidden>
+      <div class="utext"><div>
+          <h3>Community</h3>
+          <div class="size">16 × 6 m · 18 m cantilever</div>
+          <p class="j" lang="en">A light glass pavilion that hangs out over the lower ground at bridge level. A single open room holds a long shared table, a lounge corner and a display wall, a place for neighbours, students and the young teams from the offices to meet, eat, give small talks and hold events.</p>
+          <p class="j" lang="en">Two glass doors open onto the steel grating deck around it, and on the far side a 2 m passage along the top of the retaining wall joins the bridge to the upper ground.</p>
+          <table class="spec"><tr><th>Structure</th><td>Light steel frame. Two tapered girders cantilever 18 m from a 2 m retaining wall with a steel lattice inside</td></tr><tr><th>Facade</th><td>Slim warm-white mullions on a 2,000 grid, low-E glazing, linear slat ceiling</td></tr></table>
+        </div></div>
+      <div class="sheet" style="aspect-ratio:3370/2247">
+        <button class="zoom sa" style="left:0.000%;top:0.890%;width:27.596%" data-cap="Community"><img src="../images/railation/u-comm-a.jpg" alt="Community 렌더"></button>
+        <img class="sk" style="left:40.208%;top:0.668%;width:8.160%" src="../images/railation/key-comm.webp" alt="배치 속 Community 위치">
+        <button class="zoom sb" style="left:51.335%;top:0.000%;width:48.665%" data-cap="Community · Cantilever section"><img src="../images/railation/u-comm-b.webp" alt="Community Cantilever section"></button>
+        <button class="zoom sd" style="left:0.000%;top:42.279%;width:100.000%" data-cap="Community · Drawings"><img src="../images/railation/u-comm-d.webp" alt="Community 입면, 단면, 평면 도면"></button>
+      </div>
+    </div>
+
+    <div role="tabpanel" id="u-flex" aria-labelledby="ut-flex" hidden>
+      <div class="utext"><div>
+          <h3>Flexible Space</h3>
+          <div class="size">9 × 10 m · h 6 m</div>
+          <p class="j" lang="en">A simple box with no fixed programme. It can be a store for chairs and event equipment, a classroom for talks and workshops, or an open shelter for markets and gatherings.</p>
+          <p class="j" lang="en">The whole west wall is a bi-fold door that folds out and up. Opened, the room joins the deck around it and the folded door becomes a deep canopy; closed, the box is a quiet, sheltered room with a walk door kept in the folding wall.</p>
+          <table class="spec"><tr><th>Structure</th><td>RC frame of four corner columns 500 × 500 with a ring beam and roof slab</td></tr><tr><th>Facade</th><td>Bottom-drive bi-fold door on the west; vertical silver metal panels 600 × 2,000 on the other sides</td></tr></table>
+        </div></div>
+      <div class="sheet" style="aspect-ratio:3370/2247">
+        <button class="zoom sa" style="left:0.000%;top:0.890%;width:27.596%" data-cap="Flexible Space"><img src="../images/railation/u-flex-a.jpg" alt="Flexible Space 렌더"></button>
+        <img class="sk" style="left:40.208%;top:0.668%;width:8.160%" src="../images/railation/key-flex.webp" alt="배치 속 Flexible Space 위치">
+        <button class="zoom sb" style="left:51.039%;top:0.000%;width:46.884%" data-cap="Flexible Space · Bi-fold door"><img src="../images/railation/u-flex-b.webp" alt="Flexible Space Bi-fold door"></button>
+        <button class="zoom sd" style="left:0.000%;top:42.279%;width:100.000%" data-cap="Flexible Space · Drawings"><img src="../images/railation/u-flex-d.webp" alt="Flexible Space 입면, 단면, 평면 도면"></button>
+      </div>
+    </div>
+
+      </section>
+
+  <section class="sec">
+    <div class="sec-head">
+      <div><h2>Detail</h2></div>
+    </div>
+    <div class="detail">
+      <figure class="dw"><button class="zoom" data-cap="Detail section"><img src="../images/railation/detail.webp" alt="옹벽과 데크가 만나는 단면 상세"></button></figure>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head">
+      <div><h2>Render</h2></div>
+    </div>
+    <div class="renders">
+      <figure class="big"><button class="zoom" data-cap="From the old Sinchon Station"><img src="../images/railation/r-street.jpg" alt="옛 신촌역사 앞 횡단보도에서 본 단지와 세브란스 병원"></button><figcaption>From the old Sinchon Station</figcaption></figure>
+      <figure><button class="zoom" data-cap="Sunken court"><img src="../images/railation/r-sunken.jpg" alt="둔덕 사이 선큰 광장 위로 브릿지와 유리 연구실이 지나가는 렌더"></button><figcaption>Sunken court</figcaption></figure>
+      <figure><button class="zoom" data-cap="Section perspective"><img src="../images/railation/r-cut.jpg" alt="둔덕 속 건물과 그 아래 지하철 승강장을 보여주는 단면 투시도"></button><figcaption>Section perspective</figcaption></figure>
+    </div>
+    <div class="renders r3">
+      <figure><button class="zoom" data-cap="Plaza"><img src="../images/railation/r-plaza.jpg" alt="세브란스 병원을 배경으로 한 잔디 광장 렌더"></button><figcaption>Plaza</figcaption></figure>
+      <figure><button class="zoom" data-cap="Lawn court"><img src="../images/railation/r-lawn.jpg" alt="브릿지 아래 잔디마당 렌더"></button><figcaption>Lawn court</figcaption></figure>
+      <figure><button class="zoom" data-cap="Deck"><img src="../images/railation/r-deck.jpg" alt="선로를 따라 걷는 데크 렌더"></button><figcaption>Deck</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head">
+      <div><h2>Model</h2></div>
+    </div>
+    <div class="renders models">
+      <figure class="big"><button class="zoom" data-cap="Model"><img src="../images/railation/m-1.jpg" alt="RAILATION 모형 사진 1"></button></figure>
+      <figure><button class="zoom" data-cap="Model"><img src="../images/railation/m-2.jpg" alt="RAILATION 모형 사진 2"></button></figure>
+      <figure><button class="zoom" data-cap="Model"><img src="../images/railation/m-3.jpg" alt="RAILATION 모형 사진 3"></button></figure>
+      <figure><button class="zoom" data-cap="Model"><img src="../images/railation/m-6.jpg" alt="RAILATION 모형 사진 6"></button></figure>
+      <figure><button class="zoom" data-cap="Model"><img src="../images/railation/m-7.jpg" alt="RAILATION 모형 사진 7"></button></figure>
+      <figure class="big"><button class="zoom" data-cap="Model"><img src="../images/railation/m-8.jpg" alt="RAILATION 모형 사진 8"></button></figure>
+      <figure class="big"><button class="zoom" data-cap="Model"><img src="../images/railation/m-10.jpg" alt="RAILATION 모형 사진 10"></button></figure>
+    </div>
+  </section>
+
+  <nav class="next" aria-label="다른 작품">
+    <a href="06.html">← <span>VI</span> PAVILION</a>
+    <a href="02.html"><span>II</span> paUSED →</a>
+  </nav>
+</main>
+
+<footer><div class="wrap"><span>© 2026 김선호</span><a href="#">Top ↑</a></div></footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="이미지 확대">
+  <img id="lbImg" alt="">
+  <div class="cap" id="lbCap"></div>
+  <button class="x" id="lbX" aria-label="닫기">×</button>
+  <button class="pv" id="lbP" aria-label="이전">‹</button>
+  <button class="nx" id="lbN" aria-label="다음">›</button>
+</div>
+
+<script>
+{
+  /* 탭 */
+  document.querySelectorAll("[role=tablist]").forEach(list => {
+    const tabs = [...list.querySelectorAll("[role=tab]")];
+    const sel = t => tabs.forEach(x => { const on = x === t; x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute("aria-controls")).hidden = !on; });
+    tabs.forEach((t, i) => {
+      t.addEventListener("click", () => sel(t));
+      t.addEventListener("keydown", e => { const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (d) { const n = tabs[(i + d + tabs.length) % tabs.length]; sel(n); n.focus(); } });
+    });
+    sel(tabs[0]);
+  });
+}
+{
+  /* 프로그램 다이어그램: 칸에 올리면 그 유닛 색 */
+  const G="00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000222222222222222000000000333330000000000000000000000000000000000000000000000002222222222222220000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002222222222222220000000003333300000000000000000000000000000000000000000000000022222222222222200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000022222222222222200000000033333000000000000000000000000000000000000000000000000222222222222222000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000222222222222222000000000333330000000000000000000000000000000000000000000000002222222222222220000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002222222222222220000000003333300000000000000000000000000000000000000000000000022222222222222200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000022222222222222200000000033333000000444444444440000000000000000000044444444440222222222222222044444440000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000111110333330000004444444444400000000000000000000444444444400000000000000000444444400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001111103333300000044444444444000000000000000000004444444444000000000000000004444444000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001111111000000000000000000011111033333000000444444444440000000000000000000044444444440000000000000000044444440000001111111000000000000000000000000000000000000000000000000000000000000000000000000000000011111110000000000000000000111110333330000004444444444400000000000000000000444444444400000000000000000444444400000011111110000000000000000000000000000000000000000000000000000000000000000000000000000000111111100000000000000000001111103333300000044444444444000000000000000000004444444444000000000000000004444444000000111111100000000000000000000000000000000000000000000000000000000000000000000000000000001111111000000000000000000011111033333000000444444444440000000000000000000044444444440000000000000000044444440000001111111000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000033333000000000001111111000000000000000000000000000000000000000000000000000000111110000000000033333000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000333330000000000011111110000000000000000000000000000000000000000000000000000001111100000000000333330000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003333300000000000111111100000000000000000000000000000000000000000000000000000011111000000000003333300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000033333000000000001111111000000000000000000000000000000000000000000000000000000111110000000000033333000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000333330000000000011111110000000000000000000000000000000000000000000000000000001111100000000000333330000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003333300000000000000000000000000000000000000000000000000000000000000000000000011111000000000003333300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000222222222200033333000000000000000000000000000000000000000000222222222222222222222222000000000000000000000033333000022222222222222000000000000000000000000000000000000000000000000000000000000000000000002222222222000333330000000000000000000000000000000000000000002222222222222222222222220000000000000000000000333330000222222222222220000000000000000000000000000000000000000000000000000000000000000000000022222222220003333300000000000000000000000000000000000000000022222222222222222222222200000000000000000000003333300002222222222222200000000000000000000000000000000000000000000000000000000000000000000000222222222200033333000000000000000000000000000000000000000000222222222222222222222222000000000000000000000033333000022222222222222000000000000000000000000000000000000000000000000000000000000000000000002222222222000333330000000000000000000000000000000000000000002222222222222222222222220000000000000000000000333330000222222222222220000000000000000000000000000000000000000000000000000000000000000000000022222222220003333300000000000000000000000000000000000000000022222222222222222222222200000000000000000000003333300002222222222222200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",GW=200,GH=58;
+  const pw=document.querySelector(".pw"),ls=[...document.querySelectorAll(".pw .pl")],lg=document.querySelector(".plg"),li=[...lg.querySelectorAll("li")];
+  const tabs={1:"ut-lab",2:"ut-office",3:"ut-comm",4:"ut-flex"};
+  let cur=0;
+  const set=u=>{ if(u===cur)return; cur=u; ls.forEach(l=>l.classList.toggle("on",+l.dataset.u===u)); li.forEach(l=>l.classList.toggle("on",+l.dataset.u===u)); lg.classList.toggle("dim",u>0); pw.style.cursor=u?"pointer":""; };
+  const at=e=>{ const r=pw.getBoundingClientRect(); const x=Math.floor((e.clientX-r.left)/r.width*GW), y=Math.floor((e.clientY-r.top)/r.height*GH); return (x<0||y<0||x>=GW||y>=GH)?0:+G[y*GW+x]; };
+  pw.addEventListener("mousemove",e=>set(at(e)));
+  pw.addEventListener("mouseleave",()=>set(0));
+  pw.addEventListener("click",e=>{ const u=at(e); if(u) document.getElementById(tabs[u]).click(); });
+  li.forEach(l=>{ l.addEventListener("mouseenter",()=>set(+l.dataset.u)); l.addEventListener("mouseleave",()=>set(0)); l.addEventListener("click",()=>document.getElementById(tabs[l.dataset.u]).click()); });
+}
+{
+  /* 확대 보기: 지금 보이는 이미지들 사이에서만 넘김 */
+  const lb = document.getElementById("lb"), im = document.getElementById("lbImg"), cap = document.getElementById("lbCap");
+  let items = [], cur = 0, last = null;
+  const show = i => {
+    cur = (i + items.length) % items.length;
+    const src = items[cur].querySelector("img");
+    im.src = src.src; im.alt = src.alt; im.className = src.src.endsWith(".jpg") ? "ph" : "";
+    cap.textContent = items[cur].dataset.cap || "";
+  };
+  const close = () => { lb.classList.remove("on"); document.body.style.overflow = ""; if (last) last.focus(); };
+  document.addEventListener("click", e => {
+    const b = e.target.closest(".zoom"); if (!b) return;
+    items = [...document.querySelectorAll(".zoom")].filter(x => x.offsetParent !== null);
+    last = b; show(items.indexOf(b)); lb.classList.add("on"); document.body.style.overflow = "hidden"; document.getElementById("lbX").focus();
+  });
+  document.getElementById("lbX").addEventListener("click", close);
+  document.getElementById("lbP").addEventListener("click", () => show(cur - 1));
+  document.getElementById("lbN").addEventListener("click", () => show(cur + 1));
+  lb.addEventListener("click", e => { if (e.target === lb) close(); });
+  document.addEventListener("keydown", e => {
+    if (!lb.classList.contains("on")) return;
+    if (e.key === "Escape") close();
+    if (e.key === "ArrowLeft") show(cur - 1);
+    if (e.key === "ArrowRight") show(cur + 1);
+  });
+}
+</script>
+</body>
+</html>
