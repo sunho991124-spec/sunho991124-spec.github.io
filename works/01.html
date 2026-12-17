@@ -149,6 +149,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;p
 .sheet img{width:100%;display:block}
 .sheet .sd img{mix-blend-mode:multiply}
 @media(max-width:900px){.utext>div{grid-template-columns:minmax(0,1fr)}.utext .spec{grid-column:1;grid-row:auto}}
+
+.wall{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.wr{position:relative}
+.wr .wl{position:absolute;left:0;top:4%;z-index:1;width:46%;font-size:11px;line-height:1.6;pointer-events:none}
+.wl{list-style:none;margin:0;padding:0;font:400 12px/1.7 Raleway,sans-serif;color:var(--soft)}
+.wl li{display:grid;grid-template-columns:1.9em 1fr}.wl b{font-weight:500;color:var(--ink)}
+.wall .ws{align-self:stretch}
+@media(max-width:900px){.wall{grid-template-columns:minmax(0,1fr)}.wr .wl{position:static;width:auto;margin-bottom:16px}.wr .ws{max-width:420px;margin-left:auto}}
 </style>
 </head>
 <body>
@@ -230,9 +238,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;p
       <button role="tab" aria-selected="false" aria-controls="sc-b" id="st-b">X-Sec B-B’</button>
       <button role="tab" aria-selected="false" aria-controls="sc-c" id="st-c">X-Sec C-C’</button>
     </div>
-    <div role="tabpanel" id="sc-a" aria-labelledby="st-a"><figure class="dw"><button class="zoom" data-cap="X-Sec A-A’"><img src="../images/railation/sec-a.webp" alt="연구실을 지나는 횡단면 A-A’"></button></figure></div>
-    <div role="tabpanel" id="sc-b" aria-labelledby="st-b" hidden><figure class="dw"><button class="zoom" data-cap="X-Sec B-B’"><img src="../images/railation/sec-b.webp" alt="공연장 아치와 오피스를 지나는 횡단면 B-B’"></button></figure></div>
-    <div role="tabpanel" id="sc-c" aria-labelledby="st-c" hidden><figure class="dw"><button class="zoom" data-cap="X-Sec C-C’"><img src="../images/railation/sec-c.webp" alt="오피스 코어와 커뮤니티를 지나는 횡단면 C-C’"></button></figure></div>
+    <div role="tabpanel" id="sc-a" aria-labelledby="st-a">
+      <figure class="dw"><button class="zoom" data-cap="X-Sec A-A’ · Plans GL-800 to GL+14200"><img src="../images/railation/sec-a-pl.webp" alt="X-Sec A-A’ 위치의 층별 평면 6장"></button></figure>
+      <figure class="dw" style="margin-top:clamp(28px,4vw,56px)"><button class="zoom" data-cap="X-Sec A-A’"><img src="../images/railation/sec-a.webp" alt="횡단면 A-A’"></button></figure></div>
+    <div role="tabpanel" id="sc-b" aria-labelledby="st-b" hidden>
+      <figure class="dw"><button class="zoom" data-cap="X-Sec B-B’ · Plans GL-800 to GL+14200"><img src="../images/railation/sec-b-pl.webp" alt="X-Sec B-B’ 위치의 층별 평면 6장"></button></figure>
+      <figure class="dw" style="margin-top:clamp(28px,4vw,56px)"><button class="zoom" data-cap="X-Sec B-B’"><img src="../images/railation/sec-b.webp" alt="횡단면 B-B’"></button></figure></div>
+    <div role="tabpanel" id="sc-c" aria-labelledby="st-c" hidden>
+      <figure class="dw"><button class="zoom" data-cap="X-Sec C-C’ · Plans GL-800 to GL+14200"><img src="../images/railation/sec-c-pl.webp" alt="X-Sec C-C’ 위치의 층별 평면 6장"></button></figure>
+      <figure class="dw" style="margin-top:clamp(28px,4vw,56px)"><button class="zoom" data-cap="X-Sec C-C’"><img src="../images/railation/sec-c.webp" alt="횡단면 C-C’"></button></figure></div>
     <div class="lsec">
       <figure class="dw"><button class="zoom" data-cap="L-Sec A-A’"><img src="../images/railation/lsec-a.webp" alt="길이 방향 단면 A-A’"></button><figcaption>L-Sec A-A’</figcaption></figure>
       <figure class="dw"><button class="zoom" data-cap="L-Sec B-B’"><img src="../images/railation/lsec-b.webp" alt="길이 방향 단면 B-B’"></button><figcaption>L-Sec B-B’</figcaption></figure>
@@ -323,10 +337,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;p
 
   <section class="sec">
     <div class="sec-head">
-      <div><h2>Detail</h2></div>
+      <div><h2>Wall Detail</h2></div>
     </div>
-    <div class="detail">
-      <figure class="dw"><button class="zoom" data-cap="Detail section"><img src="../images/railation/detail.webp" alt="옹벽과 데크가 만나는 단면 상세"></button></figure>
+    <div class="wall">
+      <figure class="dw"><button class="zoom" data-cap="Wall detail · Axonometric section"><img src="../images/railation/wall-axo.webp" alt="옹벽과 건물이 만나는 부분의 아이소메트릭 단면"></button></figure>
+      <div class="wr"><ol class="wl"><li><b>1</b>Brick wall</li><li><b>2</b>Wall membrane</li><li><b>3</b>R/C retaining wall</li><li><b>4</b>Hydropruf DPC</li><li><b>5</b>THK30 granite stone finish</li><li><b>6</b>THK47 cement mortar</li><li><b>7</b>THK3 polyurethane waterproofing</li><li><b>8</b>THK150 R/C slab</li><li><b>9</b>THK80 plain concrete</li><li><b>10</b>THK0.1 P.E. film</li><li><b>11</b>THK150 XPS insulation</li><li><b>12</b>THK10 plastic drainage board</li><li><b>13</b>THK3 polyurethane waterproofing</li><li><b>14</b>THK450 R/C mat foundation</li><li><b>15</b>Trench drain</li><li><b>16</b>Drain channel</li></ol>
+      <figure class="dw ws"><button class="zoom" data-cap="Wall detail · Section"><img src="../images/railation/wall-sec.webp" alt="옹벽 벽체 단면 상세, 번호 1–16"></button></figure></div>
     </div>
   </section>
 
@@ -351,13 +367,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;p
       <div><h2>Model</h2></div>
     </div>
     <div class="renders models">
-      <figure class="big"><button class="zoom" data-cap="Model"><img src="../images/railation/m-1.jpg" alt="RAILATION 모형 사진 1"></button></figure>
-      <figure><button class="zoom" data-cap="Model"><img src="../images/railation/m-2.jpg" alt="RAILATION 모형 사진 2"></button></figure>
-      <figure><button class="zoom" data-cap="Model"><img src="../images/railation/m-3.jpg" alt="RAILATION 모형 사진 3"></button></figure>
-      <figure><button class="zoom" data-cap="Model"><img src="../images/railation/m-6.jpg" alt="RAILATION 모형 사진 6"></button></figure>
-      <figure><button class="zoom" data-cap="Model"><img src="../images/railation/m-7.jpg" alt="RAILATION 모형 사진 7"></button></figure>
-      <figure class="big"><button class="zoom" data-cap="Model"><img src="../images/railation/m-8.jpg" alt="RAILATION 모형 사진 8"></button></figure>
-      <figure class="big"><button class="zoom" data-cap="Model"><img src="../images/railation/m-10.jpg" alt="RAILATION 모형 사진 10"></button></figure>
+      <figure><button class="zoom" data-cap="Model"><img src="../images/railation/model-3.jpg" alt="RAILATION 모형 사진"></button></figure>
+      <figure><button class="zoom" data-cap="Model"><img src="../images/railation/model-4.jpg" alt="RAILATION 모형 사진"></button></figure>
+      <figure><button class="zoom" data-cap="Model"><img src="../images/railation/model-1.jpg" alt="RAILATION 모형 사진"></button></figure>
+      <figure><button class="zoom" data-cap="Model"><img src="../images/railation/model-2.jpg" alt="RAILATION 모형 사진"></button></figure>
     </div>
   </section>
 
